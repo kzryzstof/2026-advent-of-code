@@ -14,7 +14,6 @@ public class ProgramRunner
             optimizedInstructions.Append(nextOptimumWaypoint, optimumWaypointCount);
         }
         
-        
         return optimizedInstructions.ToString();
     }
     
