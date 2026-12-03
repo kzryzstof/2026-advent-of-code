@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="DustyShed/DustyShed.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="DustyShed.UnitTests/DustyShed.UnitTests.csproj" />
+  </Folder>
+</Solution>
