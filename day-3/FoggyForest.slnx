@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="FoggyForest\FoggyForest.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="ForestForest.UnitTests\ForestForest.UnitTests.csproj" />
+  </Folder>
+</Solution>
