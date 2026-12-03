@@ -17,9 +17,9 @@ public class SquaresFinderTests
     
     [Theory]
     [InlineData("#...#\n.....\n.....\n.....\n#...#", 1)]
-    [InlineData(".#..#\n.....\n.....\n.#..#\n.....", 1)]
-    [InlineData(".....\n.....\n.##..\n.##..\n.....", 1)]
-    [InlineData("#.###\n.##.#\n##.##\n.#.#.\n.##.#", 1)]
+    [InlineData(".#...\n....#\n.....\n#....\n...#.", 1)]
+    [InlineData("..#..\n.....\n#...#\n.....\n..#..", 1)]
+    [InlineData("....#..\n.......\n#......\n.......\n......#\n.......\n..#....", 1)]
     public async Task Count_ReturnsOneSquare(string map, long expectedCount)
     {
         //  Arrange.
@@ -34,10 +34,8 @@ public class SquaresFinderTests
     }
     
     [Theory]
-    [InlineData("#..#\n.##.\n.##.\n#..#", 2)]
-    [InlineData("#...#\n.....\n..#.#\n.....\n#.#.#", 2)]
-    [InlineData("#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#", 2)]
-    [InlineData(".##..\n.##.#\n.....\n#.##.\n..##.", 2)]
+    [InlineData("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#", 2)]
+    [InlineData("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..", 2)]
     public async Task Count_ReturnsTwoSquares(string map, long expectedCount)
     {
         //  Arrange.
@@ -52,7 +50,7 @@ public class SquaresFinderTests
     }
     
     [Theory]
-    [InlineData("#.#.#\n.....\n#.#.#\n.....\n#.#.#", 5)]
+    [InlineData("#.###\n.##.#\n##.##\n.#.#.\n.##.#", 5)]
     public async Task Count_ReturnsFiveSquares(string map, long expectedCount)
     {
         //  Arrange.
@@ -67,7 +65,7 @@ public class SquaresFinderTests
     }
     
     [Theory]
-    [InlineData("#####\n#####\n#####\n#####\n#####", 30)]
+    [InlineData("#######\n#######\n#######\n#######\n#######\n#######\n#######", 196)]
     public async Task Count_ReturnsThirtySquares(string map, long expectedCount)
     {
         //  Arrange.

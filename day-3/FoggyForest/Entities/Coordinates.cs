@@ -6,18 +6,18 @@ public readonly record struct Coordinates
     int Y
 )
 {
-    public Coordinates TopRightCorner(int width)    
+    public Coordinates TopRightCorner(Direction direction)
     {
-        return new Coordinates(X + width, Y);
+        return new Coordinates(X + direction.OffsetX, Y + direction.OffsetY);
+    }
+
+    public Coordinates BottomRightCorner(Direction direction)
+    {
+        return new Coordinates(X + direction.OffsetX, Y + direction.OffsetY);
     }
     
-    public Coordinates BottomRightCorner(int width)     
+    public Coordinates BottomLeftCorner(Direction direction)     
     {
-        return new Coordinates(X + width, Y + width);
-    }
-    
-    public Coordinates BottomLeftCorner(int width)     
-    {
-        return new Coordinates(X, Y + width);
+        return new Coordinates(X + direction.OffsetX, Y + direction.OffsetY);
     }
 }

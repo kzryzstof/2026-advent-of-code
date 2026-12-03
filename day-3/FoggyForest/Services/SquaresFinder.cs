@@ -8,22 +8,29 @@ public class SquaresFinder
     public static long Count(Forest forest)
     {
         long totalSquares = 0;
-
+        bool toggle = false;
+        
         foreach (var tree in forest.Trees)
         {
-            int size = 0;
+            Direction direction = Direction.New(1);
 
             do
             {
-                size++;
+                direction.Next();
                 
-                var topRightCorner = tree.Position.TopRightCorner(size);
-                var bottomRightCorner = tree.Position.BottomRightCorner(size);
-                var bottomLeftCorner = tree.Position.BottomLeftCorner(size);
+                var topRightCorner = tree.Position.TopRightCorner(direction);
+                var bottomRightCorner = tree.Position.BottomRightCorner(direction);
+                var bottomLeftCorner = tree.Position.BottomLeftCorner(direction);
 
-                if (!forest.IsIn(topRightCorner) || !forest.IsIn(bottomRightCorner) || !forest.IsIn(bottomLeftCorner))
+                if (!forest.IsIn(topRightCorner))
                 {
                     break;
+                }
+
+                if (!forest.IsIn(bottomRightCorner) || !forest.IsIn(bottomLeftCorner))
+                {
+                    direction = Direction.New(direction.OffsetX + 1);
+                    continue;
                 }
 
                 if (!forest.IsTreeAt(topRightCorner))
