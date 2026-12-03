@@ -13,13 +13,8 @@ if (inputStream is null)
 }
 
 var forestReader = new ForestReader();
-var forest = await forestReader.GetInstructionsAsync(inputStream);
+var forest = await forestReader.GetForestAsync(inputStream);
 
-var distance = SquaresFinder.Count(instructions);
+var squaresCount = SquaresFinder.Count(forest);
 
-Console.WriteLine($"Part 1: Distance is {distance}");
-
-var optimizedInstructions = SquaresFinder.Optimize(instructions);
-var optimizedDistance = SquaresFinder.Count(optimizedInstructions);
-
-Console.WriteLine($"Part 2: Longest distance is {optimizedDistance}");
+Console.WriteLine($"Part 1: Squares found is {squaresCount}");

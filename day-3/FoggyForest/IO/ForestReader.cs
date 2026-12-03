@@ -31,7 +31,7 @@ public sealed class ForestReader
             {
                 if (line[x] == '#')
                 {
-                    trees.Add(new Tree(new Coordinates(x, height - 1)));
+                    trees.Add(new Tree(new Coordinates(x, height)));
                 }
             }
             

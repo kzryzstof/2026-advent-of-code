@@ -1,145 +1,93 @@
-# Day 2 — Fulminating Farmland
+# Day 3 — Foggy Forest
 
 ## Problem
 
-A route visits waypoints laid out in a fixed loop of six colors:
+A forest is mapped as a grid of characters, where `#` is a tree and `.` is
+open ground:
 
 ```
-r → o → y → g → b → v → (back to r)
+#..#
+.##.
+.##.
+#..#
 ```
 
-Each waypoint is one step from the next, and travel only goes forward around
-the loop. The route always starts at `r`.
-
-The puzzle input is a single line of color letters
-(`FulminatingFarmland/Resources/input.txt`, 1,067 instructions). Each letter
-is the next waypoint to reach.
-
-Moving from the current waypoint to the next one costs:
-
-| Situation | Distance |
-|-----------|----------|
-| The next waypoint is further along the loop | The number of steps forward to reach it |
-| The next waypoint comes earlier in the loop | Go forward to the end of the loop and wrap around: `6 − (current − next)` |
-| The next waypoint is the current one | A full lap of the loop: `6` |
+The puzzle input is the map of the forest
+(`FoggyForest/Resources/input.txt`, 141 columns × 140 rows, 1,690 trees).
 
 ## Solution
 
-The solution is a .NET 11 console application (`FulminatingFarmland`) with a
-unit test project (`FulminatingFarmland.UnitTests`).
+The solution is a .NET 11 console application (`FoggyForest`) with a unit
+test project (`ForestForest.UnitTests`).
 
 ```
-day-2/
-├── FulminatingFarmland/
-│   ├── Program.cs                   # Entry point: reads the input, prints both answers
-│   ├── Constants.cs                 # The waypoint loop, "roygbv", and the reordering sequence, "rvbgyo"
-│   ├── IO/InstructionsReader.cs     # Reads the instruction line from the input stream
-│   ├── Services/ProgramRunner.cs    # Reorders the instructions and sums the distance
+day-3/
+├── FoggyForest/
+│   ├── Program.cs                   # Entry point: reads the input, prints the answer
+│   ├── Entities/Coordinates.cs      # A grid position, and the other corners of a square from it
+│   ├── Entities/Tree.cs             # A tree and its position
+│   ├── Entities/Forest.cs           # The grid size and its trees
+│   ├── IO/ForestReader.cs           # Reads the map from the input stream
+│   ├── Services/SquaresFinder.cs    # Counts the squares formed by trees
 │   └── Resources/input.txt          # Puzzle input, embedded in the assembly
-└── FulminatingFarmland.UnitTests/
-    └── Services/ProgramRunnerTests.cs
+└── ForestForest.UnitTests/
+    └── Services/SquaresFinderTests.cs
 ```
 
-Both parts share the same first steps:
+The solution starts with these steps:
 
 1. **Load the input.** `input.txt` is compiled into the assembly as an
    embedded resource. `Program.cs` opens it with
    `Assembly.GetManifestResourceStream`, so the program needs no file path at
    run time.
-2. **Read.** `InstructionsReader.GetInstructionsAsync` reads the first line
-   of the stream and returns it as a string, one character per instruction.
+2. **Read.** `ForestReader.GetForestAsync` reads the stream line by line. The
+   width is the length of the first line and the height is the number of
+   lines. Each `#` becomes a `Tree` at its `(x, y)` position, with `(0, 0)`
+   at the top-left corner and `y` growing downwards.
 
-## Part 1 — Follow the route
-
-### Problem
-
-Find the **total distance** travelled to follow every instruction in the
-given order.
-
-### Example
-
-For the instructions `obbvb`, starting at `r`:
-
-| From | To | Distance |
-|------|----|----------|
-| r | o | 1 |
-| o | b | 3 |
-| b | b | 6 (full lap) |
-| b | v | 1 |
-| v | b | 5 (wraps around) |
-
-The total distance is `1 + 3 + 6 + 1 + 5 = 16`.
-
-### How it works
-
-`ProgramRunner.Run` starts at the first waypoint of `Constants.Pattern`
-(`r`). For each instruction, it finds the position of the current and next
-waypoints in the pattern and adds the distance from the table above. The next
-waypoint then becomes the current one. `Program.cs` prints the total as a
-`long`.
-
-This runs in O(n) time for n instructions, since the pattern has a fixed
-length of 6.
-
-## Part 2 — Reorder the route
+## Part 1 — Count the squares
 
 ### Problem
 
-The instructions can be visited in any order. Find the order that gives the
-**longest** total distance, and report that distance.
+Find the **number of squares** whose four corners are all trees. A square's
+sides are parallel to the edges of the grid, and it can be any size from
+1 × 1 up to the size of the grid.
 
 ### Example
 
-For the instructions `rybryb`, the longest order is `rrbbyy`:
+In the map above, two squares have a tree at each corner:
 
-| From | To | Distance |
-|------|----|----------|
-| r | r | 6 (full lap) |
-| r | r | 6 (full lap) |
-| r | b | 4 |
-| b | b | 6 (full lap) |
-| b | y | 4 (wraps around) |
-| y | y | 6 (full lap) |
+| Top-left corner | Size | Corners |
+|-----------------|------|---------|
+| (0, 0) | 3 | (0, 0), (3, 0), (3, 3), (0, 3) |
+| (1, 1) | 1 | (1, 1), (2, 1), (2, 2), (1, 2) |
 
-The total distance is `6 + 6 + 4 + 6 + 4 + 6 = 32`. Followed in the given
-order, the same instructions only cover 16.
+The answer is `2`.
 
 ### How it works
 
-`ProgramRunner.Optimize` builds the longest route. Only how many times each
-color appears matters, not where it appears, so it goes through the colors
-in `Constants.OptimizedWaypointsPattern` (`rvbgyo`) and, for each color:
+`SquaresFinder.Count` treats each tree as the possible top-left corner of a
+square. For each size, starting at 1, it uses `Coordinates` to find the
+top-right, bottom-right, and bottom-left corners:
 
-1. counts how many instructions are that color, with `Count`;
-2. appends the color that many times, with `StringBuilder.Append(char, int)`.
+1. If any corner is outside the forest (`Forest.IsIn`), no larger square can
+   fit either, so it moves on to the next tree.
+2. If all three corners are trees (`Forest.IsTreeAt`), it counts one square.
+3. It then tries the next size.
 
-A color that doesn't appear in the input has a count of 0, so nothing is
-appended for it. `Program.cs` then passes the reordered instructions to
-`ProgramRunner.Run`, the same method as in Part 1, and prints the total.
+Each square has exactly one top-left corner, so it is counted exactly once.
+`Program.cs` prints the total as a `long`.
 
-This runs in O(n) time for n instructions: `Optimize` counts through the
-instructions once per color, and there are only 6 colors.
-
-### Why this order is the longest
-
-No single move can cost more than 6, and only a repeated waypoint (a full
-lap) costs exactly 6. So the route is longest when:
-
-- **Same colors are grouped together.** Every instruction after the first of
-  its group is a full lap, worth 6. With k colors, there are only k changes
-  of color, or k − 1 if the first group is `r`, the starting waypoint.
-- **Color changes go one step backwards.** A move to the waypoint just
-  before the current one wraps almost all the way around, worth 5. The
-  sequence `rvbgyo` is the loop walked backwards from `r`, so each change
-  costs 5. A change that skips a missing color costs less: in the puzzle
-  input, `g` never appears, so the change from `b` to `y` costs 4.
+For t trees in a grid of side n, this runs in O(t² × n) time: each tree tries
+up to n sizes, and `Forest.IsTreeAt` scans the list of trees to check each
+corner.
 
 ## Running
 
 ```bash
-# Print both answers
-dotnet run --project FulminatingFarmland/FulminatingFarmland.csproj
+# Print the answer
+dotnet run --project FoggyForest/FoggyForest.csproj
 
 # Run the unit tests
-dotnet test FulminatingFarmland.UnitTests/FulminatingFarmland.UnitTests.csproj
+dotnet test ForestForest.UnitTests/ForestForest.UnitTests.csproj
 ```
