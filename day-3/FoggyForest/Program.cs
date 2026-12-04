@@ -17,4 +17,6 @@ var forest = await forestReader.GetForestAsync(inputStream);
 
 var squaresCount = SquaresFinder.Count(forest);
 
-Console.WriteLine($"Part 1: Squares found is {squaresCount}");
+//  267590 too high.
+//  224890 too high.
+Console.WriteLine($"Part 2: Squares found is {squaresCount}");

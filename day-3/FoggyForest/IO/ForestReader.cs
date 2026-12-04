@@ -6,9 +6,10 @@ public sealed class ForestReader
 {
     public async Task<Forest> GetForestAsync(Stream fileStream)
     {
-        List<Tree> trees = new();
-        int width = 0;
-        int height = 0;
+        List<Tree> trees = [];
+        
+        var width = 0;
+        var height = 0;
         
         using var reader = new StreamReader(fileStream);
 
@@ -27,7 +28,7 @@ public sealed class ForestReader
                 width = line.Length;
             }
             
-            for(int x = 0; x < line.Length; x++)
+            for(var x = 0; x < line.Length; x++)
             {
                 if (line[x] == '#')
                 {

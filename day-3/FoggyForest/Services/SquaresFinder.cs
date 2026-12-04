@@ -1,4 +1,3 @@
-using System.Text;
 using Octelys.AdventOfCode.FoggyForest.Entities;
 
 namespace Octelys.AdventOfCode.FoggyForest.Services;
@@ -8,51 +7,65 @@ public class SquaresFinder
     public static long Count(Forest forest)
     {
         long totalSquares = 0;
-        bool toggle = false;
         
-        foreach (var tree in forest.Trees)
+        var tressCount = forest.Trees.Count;
+        Console.WriteLine($"There are {tressCount} trees in the forest.");
+
+        var treeId = 0;
+
+        Parallel.ForEach(forest.Trees, topLeftTree =>
         {
-            Direction direction = Direction.New(1);
+            Interlocked.Increment(ref treeId);
 
-            do
+            Console.Write($"Processing tree #{treeId:N0} of {tressCount:N0}        \r");
+
+            Coordinates topLeftPosition = topLeftTree.Position;
+
+            Parallel.For(topLeftPosition.X + 1, forest.Width, x =>
             {
-                direction.Next();
-                
-                var topRightCorner = tree.Position.TopRightCorner(direction);
-                var bottomRightCorner = tree.Position.BottomRightCorner(direction);
-                var bottomLeftCorner = tree.Position.BottomLeftCorner(direction);
-
-                if (!forest.IsIn(topRightCorner))
+                Parallel.For(topLeftPosition.Y, forest.Height, y =>
                 {
-                    break;
-                }
+                    var topRightPosition = new Coordinates(x, y);
 
-                if (!forest.IsIn(bottomRightCorner) || !forest.IsIn(bottomLeftCorner))
-                {
-                    direction = Direction.New(direction.OffsetX + 1);
-                    continue;
-                }
+                    if (!forest.IsIn(topRightPosition))
+                    {
+                        return;
+                    }
 
-                if (!forest.IsTreeAt(topRightCorner))
-                {
-                    continue;
-                }
+                    if (!forest.IsTreeAt(topRightPosition))
+                    {
+                        return;
+                    }
 
-                if (!forest.IsTreeAt(bottomRightCorner))
-                {
-                    continue;
-                }
+                    //  Computes the vector between the top left and top right corners of the square.
+                    Vector vector = topRightPosition - topLeftPosition;
 
-                if (!forest.IsTreeAt(bottomLeftCorner))
-                {
-                    continue;
-                }
+                    //  Determines the location of the bottom right corner of the square by rotating the vector 90
+                    //  degrees and applying it to the top right corner.
+                    Vector bottomRightVector = vector.Rotate90Degrees();
+                    Coordinates bottomRightPosition = new Coordinates(topRightPosition.X, topRightPosition.Y)
+                        .ToBottomRightCorner(bottomRightVector);
 
-                totalSquares++;
-                
-            } while (true);
-        }
-        
+                    if (!forest.IsIn(bottomRightPosition) || !forest.IsTreeAt(bottomRightPosition))
+                    {
+                        return;
+                    }
+
+                    //  Determines the location of the bottom left corner of the square by rotating the vector 90 degrees
+                    //  and applying it to the bottom right corner.
+                    Vector bottomLeftVector = bottomRightVector.Rotate90Degrees();
+                    Coordinates bottomLeftPosition = new Coordinates(bottomRightPosition.X, bottomRightPosition.Y)
+                        .ToBottomLeftCorner(bottomLeftVector);
+
+                    if (!forest.IsIn(bottomLeftPosition) || !forest.IsTreeAt(bottomLeftPosition))
+                    {
+                        return;
+                    }
+
+                    Interlocked.Increment(ref totalSquares);
+                });
+            });
+        });
         
         return totalSquares;
     }

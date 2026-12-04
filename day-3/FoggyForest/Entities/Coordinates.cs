@@ -6,18 +6,18 @@ public readonly record struct Coordinates
     int Y
 )
 {
-    public Coordinates TopRightCorner(Direction direction)
+    public static Vector operator -(Coordinates left, Coordinates right)
     {
-        return new Coordinates(X + direction.OffsetX, Y + direction.OffsetY);
+        return new Vector(left.X - right.X, left.Y - right.Y);
     }
 
-    public Coordinates BottomRightCorner(Direction direction)
+    public Coordinates ToBottomRightCorner(Vector vector)
     {
-        return new Coordinates(X + direction.OffsetX, Y + direction.OffsetY);
+        return new Coordinates(X + vector.X, Y + vector.Y);
     }
     
-    public Coordinates BottomLeftCorner(Direction direction)     
+    public Coordinates ToBottomLeftCorner(Vector vector)     
     {
-        return new Coordinates(X + direction.OffsetX, Y + direction.OffsetY);
+        return new Coordinates(X + vector.X, Y + vector.Y);
     }
 }

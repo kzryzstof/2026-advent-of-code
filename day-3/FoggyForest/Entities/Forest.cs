@@ -2,15 +2,15 @@ namespace Octelys.AdventOfCode.FoggyForest.Entities;
 
 public sealed class Forest
 {
-    private int _width;
-    private int _height;
+    public int Width { get; }
+    public int Height { get; }
 
     public IReadOnlyList<Tree> Trees { get; }
 
     public Forest(int width, int height, IReadOnlyList<Tree> trees)
     {
-        _width = width;
-        _height = height;
+        Width = width;
+        Height = height;
         Trees = trees;
     }
     
@@ -21,6 +21,6 @@ public sealed class Forest
     
     public bool IsIn(Coordinates position)
     {
-        return position.X >= 0 && position.X < _width && position.Y >= 0 && position.Y < _height;
+        return position.X >= 0 && position.X < Width && position.Y >= 0 && position.Y < Height;
     }
 }

@@ -34,8 +34,8 @@ public class SquaresFinderTests
     }
     
     [Theory]
-    [InlineData("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#", 2)]
-    [InlineData("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..", 2)]
+    [InlineData("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#", 6)]
+    [InlineData("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..", 6)]
     public async Task Count_ReturnsTwoSquares(string map, long expectedCount)
     {
         //  Arrange.
@@ -58,6 +58,7 @@ public class SquaresFinderTests
         Forest forest = await _forestReader.GetForestAsync(stream);
         
         //  Act.
+      
         var actualCount = SquaresFinder.Count(forest);
         
         //  Assert.
