@@ -20,7 +20,7 @@ public class SquaresFinderTests
     [InlineData(".#...\n....#\n.....\n#....\n...#.", 1)]
     [InlineData("..#..\n.....\n#...#\n.....\n..#..", 1)]
     [InlineData("....#..\n.......\n#......\n.......\n......#\n.......\n..#....", 1)]
-    public async Task Count_ReturnsOneSquare(string map, long expectedCount)
+    public async Task Count_ReturnsOneSquare(string map, int expectedCount)
     {
         //  Arrange.
         Stream stream = new MemoryStream(Encoding.UTF8.GetBytes(map));
@@ -36,7 +36,7 @@ public class SquaresFinderTests
     [Theory]
     [InlineData("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#", 6)]
     [InlineData("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..", 6)]
-    public async Task Count_ReturnsTwoSquares(string map, long expectedCount)
+    public async Task Count_ReturnsTwoSquares(string map, int expectedCount)
     {
         //  Arrange.
         Stream stream = new MemoryStream(Encoding.UTF8.GetBytes(map));
@@ -51,7 +51,7 @@ public class SquaresFinderTests
     
     [Theory]
     [InlineData("#.###\n.##.#\n##.##\n.#.#.\n.##.#", 5)]
-    public async Task Count_ReturnsFiveSquares(string map, long expectedCount)
+    public async Task Count_ReturnsFiveSquares(string map, int expectedCount)
     {
         //  Arrange.
         Stream stream = new MemoryStream(Encoding.UTF8.GetBytes(map));
@@ -67,7 +67,7 @@ public class SquaresFinderTests
     
     [Theory]
     [InlineData("#######\n#######\n#######\n#######\n#######\n#######\n#######", 196)]
-    public async Task Count_ReturnsThirtySquares(string map, long expectedCount)
+    public async Task Count_ReturnsThirtySquares(string map, int expectedCount)
     {
         //  Arrange.
         Stream stream = new MemoryStream(Encoding.UTF8.GetBytes(map));

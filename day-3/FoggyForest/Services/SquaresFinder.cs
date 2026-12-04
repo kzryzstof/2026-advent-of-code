@@ -4,12 +4,12 @@ namespace Octelys.AdventOfCode.FoggyForest.Services;
 
 public static class SquaresFinder
 {
-    public static long Count(Forest forest)
+    public static int Count(Forest forest)
     {
-        long totalSquares = 0;
+        var totalSquares = 0;
         
         var tressCount = forest.Trees.Count;
-        Console.WriteLine($"There are {tressCount} trees in the forest.");
+        Console.WriteLine($"There are {tressCount:N0} trees in the forest.");
 
         var treeId = 0;
 
@@ -27,11 +27,6 @@ public static class SquaresFinder
                 {
                     var topRightPosition = new Coordinates(x, y);
 
-                    if (!forest.IsIn(topRightPosition))
-                    {
-                        return;
-                    }
-
                     if (!forest.IsTreeAt(topRightPosition))
                     {
                         return;
@@ -46,7 +41,7 @@ public static class SquaresFinder
                     Coordinates bottomRightPosition = new Coordinates(topRightPosition.X, topRightPosition.Y)
                         .ToBottomRightCorner(bottomRightVector);
 
-                    if (!forest.IsIn(bottomRightPosition) || !forest.IsTreeAt(bottomRightPosition))
+                    if (!forest.IsTreeAt(bottomRightPosition))
                     {
                         return;
                     }
@@ -57,7 +52,7 @@ public static class SquaresFinder
                     Coordinates bottomLeftPosition = new Coordinates(bottomRightPosition.X, bottomRightPosition.Y)
                         .ToBottomLeftCorner(bottomLeftVector);
 
-                    if (!forest.IsIn(bottomLeftPosition) || !forest.IsTreeAt(bottomLeftPosition))
+                    if (!forest.IsTreeAt(bottomLeftPosition))
                     {
                         return;
                     }

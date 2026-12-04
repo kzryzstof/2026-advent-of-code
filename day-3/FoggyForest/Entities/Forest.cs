@@ -14,9 +14,4 @@ public sealed class Forest(
     {
         return Trees.Any(tree => tree.Position.X == position.X && tree.Position.Y == position.Y);
     }
-    
-    public bool IsIn(Coordinates position)
-    {
-        return position.X >= 0 && position.X < Width && position.Y >= 0 && position.Y < Height;
-    }
 }

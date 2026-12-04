@@ -27,15 +27,15 @@ public sealed class ForestReader
             {
                 width = line.Length;
             }
-            
-            for(var x = 0; x < line.Length; x++)
+
+            for (var x = 0; x < line.Length; x++)
             {
                 if (line[x] == '#')
                 {
                     trees.Add(new Tree(new Coordinates(x, height)));
                 }
             }
-            
+
             height++;
 
         } while(true);
