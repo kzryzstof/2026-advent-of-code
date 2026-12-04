@@ -1,0 +1,23 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=12423f73_002D5059_002D464d_002Da457_002D903e8e5b7783/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Count_ReturnsExpectedSquareCount" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::26D82AD5-BA52-0883-2754-5D32CA226E5E::net11.0::Octelys.AdventOfCode.FoggyForest.UnitTests.Services.SquaresFinderTests.Count_ReturnsTwoSquares&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::26D82AD5-BA52-0883-2754-5D32CA226E5E::net11.0::Octelys.AdventOfCode.FoggyForest.UnitTests.Services.SquaresFinderTests.Count_ReturnsFiveSquares&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::26D82AD5-BA52-0883-2754-5D32CA226E5E::net11.0::Octelys.AdventOfCode.FoggyForest.UnitTests.Services.SquaresFinderTests.Count_ReturnsThirtySquares&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::26D82AD5-BA52-0883-2754-5D32CA226E5E::net11.0::Octelys.AdventOfCode.FoggyForest.UnitTests.Services.SquaresFinderTests.Count_ReturnsOneSquare&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=31c5dd2d_002D7bab_002D4518_002Da056_002Decbe26f137a0/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Count_ReturnsFiveSquares" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::26D82AD5-BA52-0883-2754-5D32CA226E5E::net11.0::Octelys.AdventOfCode.FoggyForest.UnitTests.Services.SquaresFinderTests&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;Solution /&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=61319e5e_002De67c_002D490e_002Db3cd_002Da9724495996c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Count_ReturnsOneSquare" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::26D82AD5-BA52-0883-2754-5D32CA226E5E::net11.0::Octelys.AdventOfCode.FoggyForest.UnitTests.Services.SquaresFinderTests.Count_ReturnsOneSquare&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::26D82AD5-BA52-0883-2754-5D32CA226E5E::net11.0::Octelys.AdventOfCode.FoggyForest.UnitTests.Services.SquaresFinderTests.Count_ReturnsTwoSquares&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
