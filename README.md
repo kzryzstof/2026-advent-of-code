@@ -1,0 +1,38 @@
+# 2026 Advent of Code
+
+This repository contains my solutions for the **Advent of Code 2026** programming puzzles, implemented in C# on .NET 11.
+
+Each day lives in its own folder (`day-1`, `day-2`, `day-3`, …) with its own solution file, a console application that holds the core logic, and a unit test project.
+
+## Structure
+
+- `day-1/` – solution for Day 1, Dusty Shed (most and least common container IDs). See [`day-1/README.md`](day-1/README.md) for full details.
+- `day-2/` – solution for Day 2, Fulminating Farmland (distance around a loop of colored waypoints, and the order that makes it longest). See [`day-2/README.md`](day-2/README.md) for full details.
+- `day-3/` – solution for Day 3, Foggy Forest (squares formed by trees, upright then in any orientation). See [`day-3/README.md`](day-3/README.md) for full details.
+
+Each day generally includes:
+
+- A console application (`DustyShed`, `FulminatingFarmland`, `FoggyForest`, …) with:
+  - `Program.cs` – the entry point, which reads the input and prints the answers;
+  - `IO/` – the reader that parses the puzzle input;
+  - `Services/` – the puzzle logic;
+  - `Resources/input.txt` – the puzzle input, embedded in the assembly so no file path is needed at run time.
+- A unit test project (`*.UnitTests`) using xUnit and AwesomeAssertions.
+
+## Running a day
+
+To run a given day, `cd` into the corresponding folder and call `dotnet run` on its console application:
+
+```bash
+cd day-1
+dotnet run --project DustyShed/DustyShed.csproj
+```
+
+and `dotnet test` on its test project:
+
+```bash
+cd day-1
+dotnet test DustyShed.UnitTests/DustyShed.UnitTests.csproj
+```
+
+Replace `day-1` and `DustyShed` with the folder and project names of another day to run it. Each day's `README.md` lists its exact commands.
