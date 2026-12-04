@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using Octelys.AdventOfCode.FoggyForest.Entities;
 using Octelys.AdventOfCode.FoggyForest.IO;
 using Octelys.AdventOfCode.FoggyForest.Services;
 
@@ -13,7 +14,7 @@ if (inputStream is null)
 }
 
 var forestReader = new ForestReader();
-var forest = await forestReader.GetForestAsync(inputStream);
+Forest forest = await forestReader.GetForestAsync(inputStream);
 
 var squaresCount = SquaresFinder.Count(forest);
 

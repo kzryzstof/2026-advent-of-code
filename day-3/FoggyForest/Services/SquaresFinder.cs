@@ -2,7 +2,7 @@ using Octelys.AdventOfCode.FoggyForest.Entities;
 
 namespace Octelys.AdventOfCode.FoggyForest.Services;
 
-public class SquaresFinder
+public static class SquaresFinder
 {
     public static long Count(Forest forest)
     {
