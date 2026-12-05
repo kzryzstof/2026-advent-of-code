@@ -1,5 +1,4 @@
 ﻿using System.Reflection;
-using Octelys.AdventOfCode.PerilousPier.Entities;
 using Octelys.AdventOfCode.PerilousPier.IO;
 using Octelys.AdventOfCode.PerilousPier.Services;
 
@@ -13,9 +12,15 @@ if (inputStream is null)
     return;
 }
 
-var forestReader = new InstructionsReader();
-Forest forest = await forestReader.GetForestAsync(inputStream);
+long totalCost = 0;
 
-var squaresCount = SquaresFinder.Count(forest);
+await foreach(var instruction in InstructionsReader.ReadAsync(inputStream))
+{
+    var actualInstruction = InstructionsSolver.Solve(instruction);
+    
+    totalCost += actualInstruction.Length;
+    
+    Console.WriteLine($"Barcode {instruction} -> Instruction: {actualInstruction}      (Cost = {actualInstruction.Length})");
+}
 
-Console.WriteLine($"Squares found is {squaresCount:N0}      ");
+Console.WriteLine($"Total cost is {totalCost:N0}      ");
