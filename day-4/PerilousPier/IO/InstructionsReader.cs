@@ -6,17 +6,8 @@ public static class InstructionsReader
     {
         using var reader = new StreamReader(fileStream);
 
-        do
-        {
-            var line = await reader.ReadLineAsync();
+        var line = await reader.ReadToEndAsync();
 
-            if (line is null)
-            {
-                yield break;
-            }
-            
-            yield return line;
-
-        } while(true);
+        yield return line.Replace("\n", "");
     }
 }

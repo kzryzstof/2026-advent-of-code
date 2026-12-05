@@ -15,21 +15,31 @@ public static class InstructionsSolver
         
         //  The minimum length of the instruction is the number of distinct colors in the barcode.
         var minimumInstructionsLength = GetMinimumInstructionsLength(expectedBarcode);
+        
+        var loopNumber = 0;
 
         //  Starts with the minimum length of the instruction and increases it until it finds a valid instruction.
-        for (var instructionsLength = minimumInstructionsLength; instructionsLength <= expectedBarcode.Length; instructionsLength++)
+        for(var instructionsLength = minimumInstructionsLength; instructionsLength <= expectedBarcode.Length; instructionsLength++)
         {
+            var i = Interlocked.Increment(ref loopNumber);
+            Console.Write($"Trying instructions length: {i:N0} (max={expectedBarcode.Length})                           \r");
+            
             var instructions = expectedBarcode[..instructionsLength];
 
-           foreach (var replacedInstructions in WildcardExpander.EnumerateVariants(instructions))
-           {
-               if (ProducesBarcodeWhenRepeated(expectedBarcode, replacedInstructions))
-               {
-                   return replacedInstructions;
-               }
-           }
+            if (!LookAheadValidator.IsValid(expectedBarcode, instructionsLength, instructions))
+            {
+                continue;
+            }
+
+            foreach(var replacedInstructions in WildcardExpander.EnumerateVariants(expectedBarcode, instructions)) 
+            {
+                if (ProducesBarcodeWhenRepeated(expectedBarcode, replacedInstructions))
+                {
+                    return replacedInstructions;
+                }
+            };
         }
-        
+
         throw new Exception("No valid instruction found");
     }
 

@@ -9,19 +9,17 @@ public class WildcardExpanderTests
     public void Expand_WildcardsReturned()
     {
         //  Arrange.
+        var barcode = "r?yrvy";
         var instruction = "r?g";
         var expectedCombinations = new List<string>
         {
-            "rrg",
-            "rog",
-            "ryg",
-            "rbg",
-            "rgg",
             "rvg"
         };
 
         //  Act.
-        var actualCombinations = WildcardExpander.EnumerateVariants(instruction).ToList();
+        var actualCombinations = WildcardExpander
+            .EnumerateVariants(barcode, instruction)
+            .ToList();
 
         //  Assert.
         actualCombinations.Should().BeEquivalentTo(expectedCombinations);

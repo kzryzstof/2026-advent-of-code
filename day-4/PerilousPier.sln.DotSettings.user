@@ -2,11 +2,24 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AList_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003Fa9d901ff452444593546099157077f4aa36a9928385eb7c3ac989be35a72_003FList_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AString_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003Fdc15091f2b5742debd849b27901c34fd121df28_003Fd1_003F7e48c416_003FString_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AString_002EManipulation_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003F1a7017e21cb6b84033cdad691cc31d61d92b3bcba27e464eacfb23e933696_003FString_002EManipulation_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AThrowHelper_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003Fbdf8473f791b0c36240d83dc42beec9da2e6e4c57b9cecb5271d4c143212f53_003FThrowHelper_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AToCollection_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003Faeb8a58596bf835f7972b7688b4a0f39966e42609635dc87f313cfb161123_003FToCollection_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;Solution /&gt;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=862662cd_002D21f6_002D49fa_002D92b0_002Dc963f5b0dd11/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" IsLocked="True" Name="Find_ExpectedCostReturned" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;Solution /&gt;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=6d1db5d3_002Da6b7_002D42d6_002D96a9_002D2d00b0def954/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Expand_WildcardsReturned" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::6A0F5153-FB09-2EAA-F90F-A5FAB847C7E5::net11.0::Octelys.AdventOfCode.PerilousPier.UnitTests.Services.WildcardExpanderTests.Expand_WildcardsReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::6A0F5153-FB09-2EAA-F90F-A5FAB847C7E5::net11.0::Octelys.AdventOfCode.PerilousPier.UnitTests.Services.InstructionsSolverTests.Find_ExpectedCostReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::6A0F5153-FB09-2EAA-F90F-A5FAB847C7E5::net11.0::Octelys.AdventOfCode.PerilousPier.UnitTests.Services.InstructionsSolverTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::6A0F5153-FB09-2EAA-F90F-A5FAB847C7E5::net11.0::Octelys.AdventOfCode.PerilousPier.UnitTests.Services.WildcardExpanderTests&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=c73629ee_002Df1fc_002D429f_002D86dd_002D3c02834dfafd/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Find_ExpectedCostReturned" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::6A0F5153-FB09-2EAA-F90F-A5FAB847C7E5::net11.0::Octelys.AdventOfCode.PerilousPier.UnitTests.Services.InstructionsSolverTests.Find_ExpectedCostReturned&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	
+	
 	</wpf:ResourceDictionary>
