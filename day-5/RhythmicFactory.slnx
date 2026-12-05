@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="RhythmicFactory\RhythmicFactory.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="RhythmicFactory.UnitTests\RhythmicFactory.UnitTests.csproj" />
+  </Folder>
+</Solution>
