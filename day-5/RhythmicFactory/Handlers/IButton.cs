@@ -1,6 +1,6 @@
 namespace Octelys.AdventOfCode.RhythmicFactory.Handlers;
 
-public interface IAction
+public interface IButton
 {
     long Execute(long screen);
 }

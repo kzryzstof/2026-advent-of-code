@@ -4,7 +4,7 @@ namespace Octelys.AdventOfCode.RhythmicFactory.IO;
 
 public static class ButtonsReader
 {
-    public static async Task<IReadOnlyList<IAction>> ReadAsync(Stream fileStream)
+    public static async Task<IReadOnlyList<IButton>> ReadAsync(Stream fileStream)
     {
         using var reader = new StreamReader(fileStream);
 

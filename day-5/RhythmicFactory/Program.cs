@@ -16,7 +16,6 @@ var actions = await ButtonsReader.ReadAsync(inputStream);
 
 var combinations = ReachableScreensFinder.FindReachableScreens(actions);
 
-var total = combinations.Select(c => c.Key).Sum();
+var total = combinations.Sum();
 
-//  Too low: 1396615355
 Console.WriteLine($"Total: {total}");

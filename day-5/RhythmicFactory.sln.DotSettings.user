@@ -1,9 +1,11 @@
 ﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AList_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003Fa9d901ff452444593546099157077f4aa36a9928385eb7c3ac989be35a72_003FList_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	<s:String x:Key="/Default/dotCover/Editor/HighlightingSourceSnapshotLocation/@EntryValue">/Users/christophe/Library/Caches/JetBrains/Rider2026.3/resharper-host/temp/Rider/vAny/CoverageData/_RhythmicFactory.-938047553/Snapshot/snapshot.utdcvr</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;Solution /&gt;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a020a08b_002D869d_002D48d6_002Dbcec_002Dcd69ca2b9d57/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Test_" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
-    &lt;TestId&gt;xUnit::DBBB99A9-2E76-BC20-A70A-71BA3D043A0C::net11.0::Octelys.AdventOfCode.RhythmicFactory.UnitTests.Services.CombinationsFinderTests.FindCombinations_LineIsTheExample_CorrectCombinationsReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DBBB99A9-2E76-BC20-A70A-71BA3D043A0C::net11.0::Octelys.AdventOfCode.RhythmicFactory.UnitTests.Services.ReachableScreensFinderTests.FindReachableScreens_LineIsTheExample_CorrectCombinationsReturned&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

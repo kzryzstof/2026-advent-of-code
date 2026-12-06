@@ -1,12 +1,17 @@
 namespace Octelys.AdventOfCode.RhythmicFactory.Handlers;
 
-public sealed class ReplaceAction(
+public sealed class ReplaceButton(
     long from,
     long to
-) : IAction
+) : Button
 {
-    public long Execute(long screen)
+    public override long Execute(long screen)
     {
         return long.Parse(screen.ToString().Replace(from.ToString(), to.ToString()));
+    }
+    
+    public override string ToString()
+    {
+        return $"{from}->{to}";
     }
 }
