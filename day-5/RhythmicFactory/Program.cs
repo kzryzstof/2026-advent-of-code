@@ -1,5 +1,4 @@
 ﻿using System.Reflection;
-using Octelys.AdventOfCode.RhythmicFactory.Handlers;
 using Octelys.AdventOfCode.RhythmicFactory.IO;
 using Octelys.AdventOfCode.RhythmicFactory.Services;
 
@@ -15,3 +14,9 @@ if (inputStream is null)
 
 var actions = await ButtonsReader.ReadAsync(inputStream);
 
+var combinations = ReachableScreensFinder.FindReachableScreens(actions);
+
+var total = combinations.Select(c => c.Key).Sum();
+
+//  Too low: 1396615355
+Console.WriteLine($"Total: {total}");

@@ -11,16 +11,10 @@ public static class ButtonsReader
         var line = await reader.ReadToEndAsync();
 
         var buttons = line.Split(" ", StringSplitOptions.RemoveEmptyEntries);
-        
-        List<IAction> actions = [];
-        
-        foreach(var button in buttons)
-        {
-            IAction action = ActionFactory.Create(button);
 
-            actions.Add(action);
-        }
-
-        return actions;
+        return
+        [
+            .. buttons.Select(ActionFactory.Create)
+        ];
     }
 }

@@ -10,7 +10,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+        <PackageReference Include="AwesomeAssertions" Version="9.6.0"/>
         <PackageReference Include="coverlet.collector" Version="6.0.4"/>
         <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1"/>
         <PackageReference Include="xunit" Version="2.9.3"/>
@@ -22,7 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\RhythmicFactory\RhythmicFactory.csproj" />
+        <ProjectReference Include="..\RhythmicFactory\RhythmicFactory.csproj"/>
     </ItemGroup>
 
 </Project>

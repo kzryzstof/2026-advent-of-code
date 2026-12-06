@@ -11,8 +11,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <None Remove="Resources\input.txt" />
-      <EmbeddedResource Include="Resources\input.txt" />
+        <None Remove="Resources\input.txt"/>
+        <EmbeddedResource Include="Resources\input.txt"/>
     </ItemGroup>
 
 </Project>
