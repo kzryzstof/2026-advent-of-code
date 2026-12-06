@@ -2,7 +2,7 @@
 
 This repository contains my solutions for the **Advent of Code 2026** programming puzzles, implemented in C# on .NET 11.
 
-Each day lives in its own folder (`day-1`, `day-2`, `day-3`, `day-4`, …) with its own solution file, a console application that holds the core logic, and a unit test project.
+Each day lives in its own folder (`day-1`, `day-2`, `day-3`, `day-4`, `day-5`, …) with its own solution file, a console application that holds the core logic, and a unit test project.
 
 ## Structure
 
@@ -10,10 +10,11 @@ Each day lives in its own folder (`day-1`, `day-2`, `day-3`, `day-4`, …) with 
 - `day-2/` – solution for Day 2, Fulminating Farmland (distance around a loop of colored waypoints, and the order that makes it longest). See [`day-2/README.md`](day-2/README.md) for full details.
 - `day-3/` – solution for Day 3, Foggy Forest (squares formed by trees, upright then in any orientation). See [`day-3/README.md`](day-3/README.md) for full details.
 - `day-4/` – solution for Day 4, Perilous Pier (shortest repeating instruction that prints each barcode). See [`day-4/README.md`](day-4/README.md) for full details.
+- `day-5/` – solution for Day 5, Rhythmic Factory (distinct numbers a calculator can show after three button presses). See [`day-5/README.md`](day-5/README.md) for full details.
 
 Each day generally includes:
 
-- A console application (`DustyShed`, `FulminatingFarmland`, `FoggyForest`, `PerilousPier`, …) with:
+- A console application (`DustyShed`, `FulminatingFarmland`, `FoggyForest`, `PerilousPier`, `RhythmicFactory`, …) with:
   - `Program.cs` – the entry point, which reads the input and prints the answers;
   - `IO/` – the reader that parses the puzzle input;
   - `Services/` – the puzzle logic;
