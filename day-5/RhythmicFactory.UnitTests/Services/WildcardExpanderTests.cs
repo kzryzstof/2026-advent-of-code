@@ -1,5 +1,5 @@
 using AwesomeAssertions;
-using Octelys.AdventOfCode.PerilousPier.Services;
+using Octelys.AdventOfCode.RhythmicFactory.Services;
 
 namespace Octelys.AdventOfCode.PerilousPier.UnitTests.Services;
 

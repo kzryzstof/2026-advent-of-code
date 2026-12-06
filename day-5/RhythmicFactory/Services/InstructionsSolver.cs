@@ -1,6 +1,6 @@
-using Octelys.AdventOfCode.PerilousPier.Entities;
+using Octelys.AdventOfCode.RhythmicFactory.Entities;
 
-namespace Octelys.AdventOfCode.PerilousPier.Services;
+namespace Octelys.AdventOfCode.RhythmicFactory.Services;
 
 public static class InstructionsSolver
 {

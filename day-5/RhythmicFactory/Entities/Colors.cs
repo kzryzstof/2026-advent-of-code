@@ -1,4 +1,4 @@
-namespace Octelys.AdventOfCode.PerilousPier.Entities;
+namespace Octelys.AdventOfCode.RhythmicFactory.Entities;
 
 public static class Colors
 {

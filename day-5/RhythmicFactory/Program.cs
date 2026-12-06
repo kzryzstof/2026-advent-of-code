@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
-using Octelys.AdventOfCode.PerilousPier.IO;
-using Octelys.AdventOfCode.PerilousPier.Services;
+using Octelys.AdventOfCode.RhythmicFactory.Handlers;
+using Octelys.AdventOfCode.RhythmicFactory.IO;
+using Octelys.AdventOfCode.RhythmicFactory.Services;
 
 Stream? inputStream = Assembly
     .GetExecutingAssembly()
@@ -12,15 +13,5 @@ if (inputStream is null)
     return;
 }
 
-long totalCost = 0;
+var actions = await ButtonsReader.ReadAsync(inputStream);
 
-await foreach(var instruction in InstructionsReader.ReadAsync(inputStream))
-{
-    var actualInstruction = InstructionsSolver.Solve(instruction);
-    
-    totalCost += actualInstruction.Length;
-    
-    Console.WriteLine($"Barcode {instruction} -> Instruction: {actualInstruction}      (Cost = {actualInstruction.Length})");
-}
-
-Console.WriteLine($"Total cost is {totalCost:N0}      ");
