@@ -5,13 +5,13 @@ public sealed class ReplaceButton(
     long to
 ) : Button
 {
-    public override long Execute(long screen)
+    public override long Press(long screen)
     {
         return long.Parse(screen.ToString().Replace(from.ToString(), to.ToString()));
     }
     
     public override string ToString()
     {
-        return $"{from}->{to}";
+        return $"[{from}->{to}]";
     }
 }

@@ -2,7 +2,7 @@ namespace Octelys.AdventOfCode.RhythmicFactory.Handlers;
 
 public sealed class OctalButton : Button
 {
-    public override long Execute(long screen)
+    public override long Press(long screen)
     {
         var newScreenValue = Convert.ToString(screen, 8);
 
@@ -11,6 +11,6 @@ public sealed class OctalButton : Button
     
     public override string ToString()
     {
-        return "Oct";
+        return "[Oct]";
     }
 }

@@ -2,7 +2,7 @@ namespace Octelys.AdventOfCode.RhythmicFactory.Handlers;
 
 public abstract class Button : IButton
 {
-    public abstract long Execute(long screen);
+    public abstract long Press(long screen);
 
     protected static bool ExceedsLimits(string screen)
     {

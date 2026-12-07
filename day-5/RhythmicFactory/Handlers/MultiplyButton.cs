@@ -4,7 +4,7 @@ public sealed class MultiplyButton(
     long input
 ) : Button
 {
-    public override long Execute(long screen)
+    public override long Press(long screen)
     {
         var newScreenValue = (screen * input).ToString();
         
@@ -13,6 +13,6 @@ public sealed class MultiplyButton(
     
     public override string ToString()
     {
-        return $"* {input}";
+        return $"[*{input}]";
     }
 }

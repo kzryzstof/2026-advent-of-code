@@ -2,7 +2,7 @@ namespace Octelys.AdventOfCode.RhythmicFactory.Handlers;
 
 public sealed class BackspaceButton : Button
 {
-    public override long Execute(long screen)
+    public override long Press(long screen)
     {
         var textScreen = screen.ToString();
 
@@ -16,6 +16,6 @@ public sealed class BackspaceButton : Button
     
     public override string ToString()
     {
-        return "Back";
+        return "[Back]";
     }
 }
