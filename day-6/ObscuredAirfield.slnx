@@ -1,0 +1,8 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="ObscuredAirfield\ObscuredAirfield.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="ObscuredAirfield.UnitTests\ObscuredAirfield.UnitTests.csproj" />
+    </Folder>
+</Solution>
