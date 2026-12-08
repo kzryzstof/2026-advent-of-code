@@ -16,6 +16,7 @@ if (inputStream is null)
 var lights = await LightsReader.ReadAsync(inputStream);
 
 Light centeredLight = CenterFinder.FindCenter(lights.Values);
-    
+
+//  1630 too high
 //  790 too high.
 Console.WriteLine($"Centered light: {centeredLight.Id}");

@@ -1,5 +1,4 @@
 using Octelys.AdventOfCode.ObscuredAirfield.Entities;
-using Octelys.AdventOfCode.ObscuredAirfield.Handlers;
 
 namespace Octelys.AdventOfCode.ObscuredAirfield.Services;
 
@@ -10,6 +9,8 @@ public static class CenterFinder
         ICollection<Light> lights
     )
     {
-        return null!;
+        DepthAssigner.Assign(lights);
+        
+        return lights.First(light => light.Depth == lights.Max(l => l.Depth));
     }
 }
