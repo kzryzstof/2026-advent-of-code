@@ -5,7 +5,7 @@
         <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <RootNamespace>Octelys.AdventOfCode.RhythmicFactory</RootNamespace>
+        <RootNamespace>Octelys.AdventOfCode.ObscuredAirfield</RootNamespace>
         <LangVersion>default</LangVersion>
         <PackageId>ObscuredAirfield</PackageId>
     </PropertyGroup>

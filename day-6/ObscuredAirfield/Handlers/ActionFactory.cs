@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Octelys.AdventOfCode.RhythmicFactory.Handlers;
+namespace Octelys.AdventOfCode.ObscuredAirfield.Handlers;
 
 public static class ActionFactory
 {

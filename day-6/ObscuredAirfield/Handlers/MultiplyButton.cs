@@ -1,4 +1,4 @@
-namespace Octelys.AdventOfCode.RhythmicFactory.Handlers;
+namespace Octelys.AdventOfCode.ObscuredAirfield.Handlers;
 
 public sealed class MultiplyButton(
     long input

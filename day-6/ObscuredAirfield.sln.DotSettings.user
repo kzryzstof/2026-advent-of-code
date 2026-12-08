@@ -1,0 +1,19 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AAutoreleasePool_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2026_002E3_003Fresharper_002Dhost_003FSourcesCache_003Fc414f1932fd696aa84f111169b4477b1224b69ca6488a3cf1806b5365dc1753_003FAutoreleasePool_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	<s:String x:Key="/Default/dotCover/Editor/HighlightingSourceSnapshotLocation/@EntryValue">/Users/christophe/Library/Caches/JetBrains/Rider2026.3/resharper-host/temp/Rider/vAny/CoverageData/_ObscuredAirfield.-409763173/Snapshot/snapshot.utdcvr</s:String>
+	
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=35900fa6_002D514e_002D464c_002D8a3c_002D12f19239a82f/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ReadAsync_NineLightsReturned" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.IO.LightsReaderTests.ReadAsync_NineLightsReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.IO.LightsReaderTests.ReadAsync_&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;Solution /&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=631f4b4a_002D90c8_002D453a_002D8f14_002D41cbe54d7bee/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ReadAsync_" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.IO.LightsReaderTests.ReadAsync_&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.IO.LightsReaderTests.ReadAsync_NineLightsReturned&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

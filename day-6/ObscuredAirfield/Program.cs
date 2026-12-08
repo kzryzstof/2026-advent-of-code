@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
-using Octelys.AdventOfCode.RhythmicFactory.IO;
-using Octelys.AdventOfCode.RhythmicFactory.Services;
+using Octelys.AdventOfCode.ObscuredAirfield.Entities;
+using Octelys.AdventOfCode.ObscuredAirfield.IO;
+using Octelys.AdventOfCode.ObscuredAirfield.Services;
 
 Stream? inputStream = Assembly
     .GetExecutingAssembly()
@@ -12,10 +13,9 @@ if (inputStream is null)
     return;
 }
 
-var actions = await ButtonsReader.ReadAsync(inputStream);
+var lights = await LightsReader.ReadAsync(inputStream);
 
-var combinations = ReachableScreensFinder.FindReachableScreens(actions);
-
-var total = combinations.Sum();
-
-Console.WriteLine($"Total: {total}");
+Light centeredLight = CenterFinder.FindCenter(lights.Values);
+    
+//  790 too high.
+Console.WriteLine($"Centered light: {centeredLight.Id}");
