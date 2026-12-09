@@ -1,5 +1,8 @@
+using System.Diagnostics;
+
 namespace Octelys.AdventOfCode.ObscuredAirfield.Entities;
 
+[DebuggerDisplay("Id = {Id} | Depth = {Depth} | [{ObjectCoordinates}")]
 public sealed class Light(string id)
 {
     public string Id { get; } = id;
@@ -12,6 +15,21 @@ public sealed class Light(string id)
     
     public IReadOnlyList<Light> Connections => _connectedTo.AsReadOnly();
 
+    public Coordinates? WorldCoordinates { get; set; } = null;
+    
+    public Coordinates? ObjectCoordinates { get; set; } = null;
+    
+    public bool IsCorner => _connectedTo.Count == 2;
+
+    public bool TryGetNextLightToMap(uint depth, out Light? nextLight)
+    {
+        nextLight = _connectedTo
+            .Where(light => light.Depth == depth)
+            .FirstOrDefault(light => light.ObjectCoordinates is null);
+            
+        return nextLight is not null;
+    }
+    
     public bool IsConnectedTo(uint depth)
     {
         return _connectedTo.Any(light => light.Depth == depth);

@@ -50,4 +50,6 @@ public class CenterFinderTests
         // Assert
         centerLight.Id.Should().Be("I");
     }
+    
+    
 }

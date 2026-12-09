@@ -19,5 +19,7 @@
     &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.IO.LightsReaderTests&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.Services.CenterFinderTests.FindCenter_LightningSystemHas30Lights_CenteredReturned&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.Services.CenterFinderTests.FindCenter_LightningSystemHas25Lights_CenterReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.Services.CenterFinderTests.FindCenter_&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::9823504E-1819-F09B-4212-168AF3866341::net11.0::Octelys.AdventOfCode.ObscuredAirfield.UnitTests.Services.ObjectCoordinatesMapperTests.Map_&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

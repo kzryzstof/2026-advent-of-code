@@ -15,6 +15,20 @@ if (inputStream is null)
 
 var lights = await LightsReader.ReadAsync(inputStream);
 
+DepthAssigner.Assign(lights.Values);
+
+var light1 = lights.Single(l => l.Value.Id == "1");
+light1.Value.WorldCoordinates = new Coordinates(47, 30);
+        
+var light2 = lights.Single(l => l.Value.Id == "2");
+light2.Value.WorldCoordinates = new Coordinates(29, 59);
+        
+var light3 = lights.Single(l => l.Value.Id == "3");
+light3.Value.WorldCoordinates = new Coordinates(56, 35);
+
+var squareCircumference = lights.Values.Count(l => l.Depth == 1);
+var pointsPerSide = (int)Math.Floor((squareCircumference + 4d) / 4d);
+
 Light centeredLight = CenterFinder.FindCenter(lights.Values);
 
 //  1630 too high
