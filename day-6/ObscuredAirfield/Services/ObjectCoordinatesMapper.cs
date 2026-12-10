@@ -9,15 +9,15 @@ public static class ObjectCoordinatesMapper
         ICollection<Light> copyLights = new List<Light>(lights);
             
         //  Find the first corner which has only connections to the same depth.
-        var firstCorner = copyLights
+        Light firstCorner = copyLights
             .Where(light => light.Depth == 1)
             .First(light => light.IsCorner);
 
         uint currentDepth = 1;
         int x = 0, y = 0;
 
-        int signofNextOffsetX = 1; 
-        int signofNextOffsetY = -1;
+        var signofNextOffsetX = 1; 
+        var signofNextOffsetY = -1;
         
         int offsetX = 0, offsetY = 1;
         
@@ -30,13 +30,14 @@ public static class ObjectCoordinatesMapper
             if (!currentLight.TryGetNextLightToMap(currentLight.Depth, out Light? nextLight))
             {
                 currentDepth++;
-                
-                if(!currentLight.TryGetNextLightToMap(currentDepth, out nextLight))
+
+                if (!currentLight.TryGetNextLightToMap(currentDepth, out nextLight))
                 {
                     //  No more lights to map.
                     break;
                 }
 
+                y++;
                 currentLight = nextLight!;
                 continue;
             }
@@ -46,29 +47,30 @@ public static class ObjectCoordinatesMapper
             
             if (nextLight!.IsCorner)
             {
-                if (offsetX == 1)
-                {
-                    offsetX = 0;
-                }
-                else
-                {
-                    offsetX = signofNextOffsetX;
-                    signofNextOffsetX *= -1;
-                }
-
-                if (offsetY == 1)
-                {
-                    offsetY = 0;
-                }
-                else
-                {
-                    offsetY = signofNextOffsetY;
-                    signofNextOffsetY *= -1;
-                }
+                //  Alternate the offset direction when we reach a corner.
+                offsetX = Alternate(offsetX, ref signofNextOffsetX);
+                offsetY = Alternate(offsetY, ref signofNextOffsetY);
             }
             
             currentLight = nextLight;
             
         } while(true);
+    }
+
+    private static int Alternate(
+        int offset,
+        ref int signofNextOffset)
+    {
+        if (Math.Abs(offset)== 1)
+        {
+            offset = 0;
+        }
+        else
+        {
+            offset = signofNextOffset;
+            signofNextOffset *= -1;
+        }
+
+        return offset;
     }
 }
