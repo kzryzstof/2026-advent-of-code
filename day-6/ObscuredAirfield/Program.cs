@@ -28,11 +28,34 @@ light2.Value.WorldCoordinates = new Coordinates(29, 59);
 var light3 = lights.Single(l => l.Value.Id == "3");
 light3.Value.WorldCoordinates = new Coordinates(56, 35);
 
-var affineTransform = ObjectToWorldTransform.Transform([light1.Value, light2.Value, light3.Value]);
+var affineTransform = ObjectToWorldTransform.Transform(lights.Values, [light1.Value, light2.Value, light3.Value]);
         
+foreach(var light in lights.Values)
+{
+    affineTransform.SetWorldCoordinates(light);
+
+    var duplicatedLights = lights
+        .Values
+        .Where(l => l.WorldCoordinates.HasValue)
+        .Where(l => l.WorldCoordinates!.Value.X == light.WorldCoordinates!.Value.X &&
+                    l.WorldCoordinates!.Value.Y == light.WorldCoordinates!.Value.Y)
+        .ToList();
+    
+    if (duplicatedLights.Count > 1)
+    {
+        Console.WriteLine($"Light {light.Id} is located at [{light.WorldCoordinates!.Value.X},{light.WorldCoordinates!.Value.Y}]");
+    }
+}
+
+var otherLight = lights.Single(l => l.Value.Id == "53").Value;
+affineTransform.SetWorldCoordinates(otherLight);
+
+var otherOtherLight = lights.Single(l => l.Value.Id == "1012").Value;
+affineTransform.SetWorldCoordinates(otherOtherLight);
+
 var light2026 = lights.Single(l => l.Value.Id == "2026").Value;
 affineTransform.SetWorldCoordinates(light2026);
 
-//  1630 too high
-//  790 too high.
+
+
 Console.WriteLine($"Light 2026 is located at [{light2026.WorldCoordinates!.Value.X},{light2026.WorldCoordinates!.Value.Y}]");

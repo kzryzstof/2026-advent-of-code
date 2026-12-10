@@ -32,7 +32,7 @@ public sealed class ObjectToWorldTransformTests
         var light3 = lights.Single(l => l.Value.Id == "3");
         light3.Value.WorldCoordinates = new Coordinates(12, 20);
         
-        var affineTransform = ObjectToWorldTransform.Transform([light1.Value, light2.Value, light3.Value]);
+        var affineTransform = ObjectToWorldTransform.Transform(lights.Values, [light1.Value, light2.Value, light3.Value]);
         
         var light7 = lights.Single(l => l.Value.Id == "7").Value;
         affineTransform.SetWorldCoordinates(light7);

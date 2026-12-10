@@ -3,43 +3,47 @@ using Octelys.AdventOfCode.ObscuredAirfield.Entities;
 namespace Octelys.AdventOfCode.ObscuredAirfield.Services;
 
 public readonly record struct ObjectToWorldTransform(
-    double A,
-    double B,
-    double C,
-    double D,
-    double E,
-    double F)
+    long DeltaX,
+    long DeltaY)
 {
     public static ObjectToWorldTransform Transform(
+        ICollection<Light> allLights,
         Light[] knownLights)
     {
-        /*
-         *  1: X=1,Y=2 -> x=11,y=20 
-         *  2: X=2,Y=0 -> X=10,Y=22
-         *  3: X=0,Y=2 -> X=12,Y=20
-         */
-        double det = knownLights[0].ObjectCoordinates!.Value.X * (knownLights[1].ObjectCoordinates!.Value.Y - knownLights[2].ObjectCoordinates!.Value.Y) +
-                     knownLights[1].ObjectCoordinates!.Value.X * (knownLights[2].ObjectCoordinates!.Value.Y - knownLights[0].ObjectCoordinates!.Value.Y) + 
-                     knownLights[2].ObjectCoordinates!.Value.X * (knownLights[0].ObjectCoordinates!.Value.Y - knownLights[1].ObjectCoordinates!.Value.Y);
+        var sideLength = 1 + (allLights.Count(light => light.Depth == 1) / 4);
+        
+        for (int rotation = 0; rotation < 4; rotation++)
+        {
+            long deltaX1 = knownLights[0].WorldCoordinates!.Value.X - knownLights[0].ObjectCoordinates!.Value.X;
+            long deltaY1 = knownLights[0].WorldCoordinates!.Value.Y - knownLights[0].ObjectCoordinates!.Value.Y;
 
-        if (det == 0)
-            throw new ArgumentException("The three source points are collinear.");
+            long deltaX2 = knownLights[1].WorldCoordinates!.Value.X - knownLights[1].ObjectCoordinates!.Value.X;
+            long deltaY2 = knownLights[1].WorldCoordinates!.Value.Y - knownLights[1].ObjectCoordinates!.Value.Y;
 
-        (double, double, double) Solve(double v1, double v2, double v3) => (
-            (v1 * (knownLights[1].ObjectCoordinates!.Value.Y - knownLights[2].ObjectCoordinates!.Value.Y) + v2 * (knownLights[2].ObjectCoordinates!.Value.Y - knownLights[0].ObjectCoordinates!.Value.Y) + v3 * (knownLights[0].ObjectCoordinates!.Value.Y - knownLights[1].ObjectCoordinates!.Value.Y)) / det,
-            (v1 * (knownLights[2].ObjectCoordinates!.Value.X - knownLights[1].ObjectCoordinates!.Value.X) + v2 * (knownLights[0].ObjectCoordinates!.Value.X - knownLights[2].ObjectCoordinates!.Value.X) + v3 * (knownLights[1].ObjectCoordinates!.Value.X - knownLights[0].ObjectCoordinates!.Value.X)) / det,
-            (v1 * (knownLights[1].ObjectCoordinates!.Value.X * knownLights[2].ObjectCoordinates!.Value.Y - knownLights[2].ObjectCoordinates!.Value.X * knownLights[1].ObjectCoordinates!.Value.Y) + v2 * (knownLights[2].ObjectCoordinates!.Value.X * knownLights[0].ObjectCoordinates!.Value.Y - knownLights[0].ObjectCoordinates!.Value.X * knownLights[2].ObjectCoordinates!.Value.Y) + v3 * (knownLights[0].ObjectCoordinates!.Value.X * knownLights[1].ObjectCoordinates!.Value.Y - knownLights[1].ObjectCoordinates!.Value.X * knownLights[0].ObjectCoordinates!.Value.Y)) / det);
+            long deltaX3 = knownLights[2].WorldCoordinates!.Value.X - knownLights[2].ObjectCoordinates!.Value.X;
+            long deltaY3 = knownLights[2].WorldCoordinates!.Value.Y - knownLights[2].ObjectCoordinates!.Value.Y;
 
-        var (a, b, c) = Solve(knownLights[0].WorldCoordinates!.Value.X, knownLights[1].WorldCoordinates!.Value.X, knownLights[2].WorldCoordinates!.Value.X);
-        var (d, e, f) = Solve(knownLights[0].WorldCoordinates!.Value.Y, knownLights[1].WorldCoordinates!.Value.Y, knownLights[2].WorldCoordinates!.Value.Y);
+            if (deltaX1 == deltaX2 && deltaX2 == deltaX3 && deltaY1 == deltaY2 && deltaY2 == deltaY3)
+            {
+                return new ObjectToWorldTransform(deltaX3, deltaY3);
+            }
+            
+            foreach (var light in allLights)
+            {
+                //  (y, n - 1 - x);
+                light.ObjectCoordinates = new Coordinates(
+                    light.ObjectCoordinates!.Value.Y,
+                    sideLength - 1 - light.ObjectCoordinates!.Value.X);
+            }
+        }
 
-        return new ObjectToWorldTransform(a, b, c, d, e, f);
+        throw new Exception("Unable to find transposition");
     }
 
     public void SetWorldCoordinates(Light light)
     {
         light.WorldCoordinates = new Coordinates(
-            (int)(A * light.ObjectCoordinates!.Value.X + B * light.ObjectCoordinates!.Value.Y + C),
-            (int)(D * light.ObjectCoordinates!.Value.X + E * light.ObjectCoordinates!.Value.Y + F));
+            light.ObjectCoordinates!.Value.Y + DeltaX,
+            light.ObjectCoordinates!.Value.X + DeltaY);
     }
 }
