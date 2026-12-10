@@ -15,9 +15,9 @@ public sealed class Light(string id)
     
     public IReadOnlyList<Light> Connections => _connectedTo.AsReadOnly();
 
-    public Coordinates? WorldCoordinates { get; set; } = null;
+    public Coordinates? WorldCoordinates { get; set; }
     
-    public Coordinates? ObjectCoordinates { get; set; } = null;
+    public Coordinates? ObjectCoordinates { get; set; }
     
     public bool IsCorner => _connectedTo.Count == 2;
 

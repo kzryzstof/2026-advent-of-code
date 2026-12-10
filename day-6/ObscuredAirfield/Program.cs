@@ -26,11 +26,6 @@ light2.Value.WorldCoordinates = new Coordinates(29, 59);
 var light3 = lights.Single(l => l.Value.Id == "3");
 light3.Value.WorldCoordinates = new Coordinates(56, 35);
 
-var squareCircumference = lights.Values.Count(l => l.Depth == 1);
-var pointsPerSide = (int)Math.Floor((squareCircumference + 4d) / 4d);
-
-Light centeredLight = CenterFinder.FindCenter(lights.Values);
-
 //  1630 too high
 //  790 too high.
-Console.WriteLine($"Centered light: {centeredLight.Id}");
+Console.WriteLine($"Centered light: {light1.Value.Id}");
