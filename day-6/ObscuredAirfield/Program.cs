@@ -51,11 +51,6 @@ foreach (Light light in lights.Values)
     }
 }
 
-var cornerLights = lights
-    .Values
-    .Where(l => l is { IsCorner: true, Depth: 2, Connections.Count: 4 })
-    .ToList();
-
 Light light2026 = lights.Single(l => l.Value.Id == "2026").Value;
 
 Console.WriteLine($"Light 2026 is located at [{light2026.WorldCoordinates!.Value.X},{light2026.WorldCoordinates!.Value.Y}]");

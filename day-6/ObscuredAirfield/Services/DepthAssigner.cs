@@ -4,9 +4,17 @@ namespace Octelys.AdventOfCode.ObscuredAirfield.Services;
 
 public static class DepthAssigner
 {
+    //  Assign depths to the lights based on their distance from the border.
+    //  This helped me navigate the lights in a more structured way.
+    //  The light at the center is the one that has the highest depth,
+    //  and the lights at the border have a depth of 1.
+    //  
+    //  The algorithm starts from the outer lights (the ones that have less than 4 connections)
+    //  and assigns them a depth of 1. Then it iteratively assigns depths to the lights that are
+    //  connected to the previous depth, until all lights have a depth assigned.
     public static void Assign(ICollection<Light> lights)
     {
-        uint outerDepth = 1;
+        const uint OuterDepth = 1;
         
         var borderLights = lights
             .Where(light => light.IsBorder)
@@ -14,10 +22,10 @@ public static class DepthAssigner
 
         foreach (Light borderLight in borderLights)
         {
-            borderLight.Depth = outerDepth;
+            borderLight.Depth = OuterDepth;
         }
 
-        var previousDepth = outerDepth;
+        var previousDepth = OuterDepth;
         
         do
         {
@@ -41,6 +49,5 @@ public static class DepthAssigner
             previousDepth = nextDepth;
 
         } while (true);
-
     }
 }
