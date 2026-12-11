@@ -109,7 +109,6 @@ public readonly record struct ObjectToWorldTransform(
         
         objectToWorldTransform = new ObjectToWorldTransform(deltaX3, deltaY3);
         return true;
-
     }
     
     private static void HorizontalFlip(ICollection<Light> allLights)
@@ -162,7 +161,7 @@ public readonly record struct ObjectToWorldTransform(
     public void SetWorldCoordinates(Light light)
     {
         light.WorldCoordinates = new Coordinates(
-            light.ObjectCoordinates!.Value.Y + DeltaX,
-            light.ObjectCoordinates!.Value.X + DeltaY);
+            light.ObjectCoordinates!.Value.X + DeltaX,
+            light.ObjectCoordinates!.Value.Y + DeltaY);
     }
 }
