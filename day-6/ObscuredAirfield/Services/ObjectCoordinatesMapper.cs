@@ -18,7 +18,6 @@ public static class ObjectCoordinatesMapper
 
         var signofNextOffsetX = 1; 
         var signofNextOffsetY = -1;
-        bool changedDepth = false;
         
         int offsetX = 0, offsetY = 1;
         
@@ -26,22 +25,18 @@ public static class ObjectCoordinatesMapper
         
         do
         {
-            changedDepth = false;
-            
             currentLight.ObjectCoordinates = new Coordinates(x, y);
 
             if (!currentLight.TryGetNextLightToMap(currentLight.Depth, out Light? nextLight))
             {
                 currentDepth++;
+                y += offsetY;
 
                 if (!currentLight.TryGetNextLightToMap(currentDepth, out nextLight))
                 {
                     //  No more lights to map.
                     break;
                 }
-
-                y++;
-                changedDepth = true;
             }
             else
             {
@@ -49,7 +44,12 @@ public static class ObjectCoordinatesMapper
                 y += offsetY;
             }
 
-            if (nextLight!.IsCorner || changedDepth)
+            if (x < 0 || y < 0)
+            {
+                throw new InvalidOperationException($"Invalid coordinates [{x},{y}] for light '{currentLight.Id}'");
+            }
+
+            if (nextLight!.IsCorner)
             {
                 //  Alternate the offset direction when we reach a corner.
                 offsetX = Alternate(offsetX, ref signofNextOffsetX);
@@ -65,7 +65,7 @@ public static class ObjectCoordinatesMapper
         int offset,
         ref int signofNextOffset)
     {
-        if (Math.Abs(offset)== 1)
+        if (Math.Abs(offset) == 1)
         {
             offset = 0;
         }

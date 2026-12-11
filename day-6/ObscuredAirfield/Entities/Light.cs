@@ -18,8 +18,15 @@ public sealed class Light(string id)
     public Coordinates? WorldCoordinates { get; set; }
     
     public Coordinates? ObjectCoordinates { get; set; }
-    
-    public bool IsCorner => _connectedTo.Count == 2;
+
+    public bool IsCorner
+    {
+        get
+        {
+            return (Depth == 1 && _connectedTo.Count == 2)
+                || (Depth >= 1 && _connectedTo.Count(l => l.ObjectCoordinates is null) <= 1);
+        }
+    } 
 
     public bool TryGetNextLightToMap(uint depth, out Light? nextLight)
     {

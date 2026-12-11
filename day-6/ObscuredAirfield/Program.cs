@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Diagnostics;
+using System.Reflection;
 using Octelys.AdventOfCode.ObscuredAirfield.Entities;
 using Octelys.AdventOfCode.ObscuredAirfield.IO;
 using Octelys.AdventOfCode.ObscuredAirfield.Services;
@@ -28,9 +29,9 @@ light2.Value.WorldCoordinates = new Coordinates(29, 59);
 var light3 = lights.Single(l => l.Value.Id == "3");
 light3.Value.WorldCoordinates = new Coordinates(56, 35);
 
-var affineTransform = ObjectToWorldTransform.Transform(lights.Values, [light1.Value, light2.Value, light3.Value]);
+ObjectToWorldTransform affineTransform = ObjectToWorldTransform.Transform(lights.Values, [light1.Value, light2.Value, light3.Value]);
         
-foreach(var light in lights.Values)
+foreach(Light light in lights.Values)
 {
     affineTransform.SetWorldCoordinates(light);
 
@@ -47,15 +48,13 @@ foreach(var light in lights.Values)
     }
 }
 
-var otherLight = lights.Single(l => l.Value.Id == "53").Value;
+Light otherLight = lights.Single(l => l.Value.Id == "53").Value;
 affineTransform.SetWorldCoordinates(otherLight);
 
-var otherOtherLight = lights.Single(l => l.Value.Id == "1012").Value;
+Light otherOtherLight = lights.Single(l => l.Value.Id == "1012").Value;
 affineTransform.SetWorldCoordinates(otherOtherLight);
 
-var light2026 = lights.Single(l => l.Value.Id == "2026").Value;
+Light light2026 = lights.Single(l => l.Value.Id == "2026").Value;
 affineTransform.SetWorldCoordinates(light2026);
-
-
 
 Console.WriteLine($"Light 2026 is located at [{light2026.WorldCoordinates!.Value.X},{light2026.WorldCoordinates!.Value.Y}]");
