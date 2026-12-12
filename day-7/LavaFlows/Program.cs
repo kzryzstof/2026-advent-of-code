@@ -13,19 +13,34 @@ if (inputStream is null)
     return;
 }
 
-Instructions instructions = await InstructionsReader.ReadAsync(inputStream);
+Instructions originalInstructions = await InstructionsReader.ReadAsync(inputStream);
 
-var unusedLocations = UnusedLocationDetector.DetectUnusedLocations(instructions);
+var shovelUnusedLocations = UnusedLocationDetector.DetectUnusedLocations(originalInstructions, Constants.ShovelLocation);
 
-var usedLocations = new Instructions(
-    instructions
+var shovelInstructions = new Instructions(
+    originalInstructions
         .Locations
-        .Where(l => !unusedLocations.Contains(l.Key))
+        .Where(l => !shovelUnusedLocations.Contains(l.Key))
         .Select(l => l.Value)
         .ToList());
 
-Console.WriteLine($"[{instructions.Locations.Count}] instructions read ({unusedLocations.Count} locations are unused)");
+Console.WriteLine($"[{originalInstructions.Locations.Count}] instructions read ({shovelUnusedLocations.Count} locations are unused)");
 
-KnownCoordinates shovelLocation = ShovelLocator.Locate(usedLocations);
+KnownCoordinates? shovelLocation = ShovelLocator.Locate(shovelInstructions);
 
-Console.WriteLine($"Shovel is located at [{shovelLocation.X},{shovelLocation.Y}]");
+Console.WriteLine($"Shovel is located at [{shovelLocation!.Value.X},{shovelLocation!.Value.Y}]");
+
+Console.WriteLine("--------------------------------");
+
+var barrelUnusedLocations = UnusedLocationDetector.DetectUnusedLocations(originalInstructions, Constants.BarrelOfQuantumUncertainty);
+
+var barrelInstructions = new Instructions(
+    originalInstructions
+        .Locations
+        .Where(l => !barrelUnusedLocations.Contains(l.Key))
+        .Select(l => l.Value)
+        .ToList());
+
+KnownCoordinates? barrelLocation = BarrelOfQuantumUncertaintyLocator.Locate(barrelInstructions);
+
+Console.WriteLine($"Barrel of quantum uncertainty is located at [{barrelLocation!.Value.X},{barrelLocation!.Value.Y}]");

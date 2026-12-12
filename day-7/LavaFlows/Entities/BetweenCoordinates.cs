@@ -12,33 +12,66 @@ public readonly record struct BetweenCoordinates
                || string.Equals(ToId, locationId, StringComparison.OrdinalIgnoreCase);
     }
     
-    public ICoordinates Resolve(Instructions instructions)
+    public ICoordinates? Resolve(Instructions instructions, int depth = 0)
     {
-        var fromLocation = instructions.Locations[FromId];
+        Console.WriteLine($"{new string(' ', depth)} Resolving coordinates between location {FromId} and {ToId}");
+        
+        KnownCoordinates? fromCoordinates;
+        KnownCoordinates? toCoordinates;
+
+        if (!instructions.Locations.TryGetValue(FromId, out Location? fromLocation))
+        {
+            Console.WriteLine($"{new string(' ', depth)} Could not find location {FromId}");
+            return null;
+        }
 
         if (!fromLocation.IsKnown)
         {
-            fromLocation.Resolve(instructions);
+            fromCoordinates = fromLocation.Resolve(instructions, depth + 1);
         }
-        
-        var toLocation = instructions.Locations[ToId];
+        else
+        {
+            fromCoordinates = fromLocation.KnownCoordinates;
+        }
+
+        if (fromCoordinates is null)
+        {
+            Console.WriteLine($"{new string(' ', depth)} Could not resolve coordinates for location {FromId}");
+            return null;
+        }
+
+        if (!instructions.Locations.TryGetValue(ToId, out Location? toLocation))
+        {
+            Console.WriteLine($"{new string(' ', depth)} Could not find location {ToId}");
+            return null;
+        }
 
         if (!toLocation.IsKnown)
         {
-            toLocation.Resolve(instructions);
+            toCoordinates = toLocation.Resolve(instructions, depth + 1);
+        }
+        else
+        {
+            toCoordinates = toLocation.KnownCoordinates;
         }
 
-        var fromCoordinates = fromLocation.KnownCoordinates;
-        var toCoordinates = toLocation.KnownCoordinates;
-
-        /*
+        if (toCoordinates is null)
+        {
+            Console.WriteLine($"{new string(' ', depth)} Could not resolve coordinates for location {ToId}");
+            return null;
+        }
         
-        Z is between X and Y means that location Z is exactly halfway between locations X and Y.
-        (So, if X were at 123,456 and Y were at 121,464, then Z would be at 122,460.)
-        */
+        var knownCoordinates = new KnownCoordinates(
+            fromCoordinates.Value.X + (int)((toCoordinates.Value.X - fromCoordinates.Value.X) / 2d),
+            fromCoordinates.Value.Y + (int)((toCoordinates.Value.Y - fromCoordinates.Value.Y) / 2d));
         
-        return new KnownCoordinates(
-            fromCoordinates.X + (int)((toCoordinates.X - fromCoordinates.X) / 2d),
-            fromCoordinates.Y + (int)((toCoordinates.Y - fromCoordinates.Y) / 2d));
+        Console.WriteLine($"{new string(' ', depth)} Resolved coordinates between location {FromId} and {ToId} to {knownCoordinates}");
+        
+        return knownCoordinates;
+    }
+    
+    public override string ToString()
+    {
+        return $"Between {FromId} and {ToId}";
     }
 }

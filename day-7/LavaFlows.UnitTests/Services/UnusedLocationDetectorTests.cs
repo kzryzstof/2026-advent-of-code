@@ -20,7 +20,7 @@ public class UnusedLocationDetectorTests
         Instructions instructions = await InstructionsReader.ReadAsync(stream);
         
         //  Act.
-        var unusedLocations = UnusedLocationDetector.DetectUnusedLocations(instructions);
+        var unusedLocations = UnusedLocationDetector.DetectUnusedLocations(instructions, Constants.ShovelLocation);
         
         //  Assert.
         unusedLocations.Count.Should().Be(1);

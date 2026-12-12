@@ -11,8 +11,15 @@ public readonly record struct KnownCoordinates
         return false;
     }
     
-    public ICoordinates Resolve(Instructions instructions)
+    public ICoordinates Resolve(Instructions instructions, int depth = 0)
     {
+        Console.WriteLine($"{new string(' ', depth)} Resolving known coordinates [{X},{Y}]");
+
         return new KnownCoordinates(X, Y);
+    }
+    
+    public override string ToString()
+    {
+        return $"[{X},{Y}]";
     }
 }

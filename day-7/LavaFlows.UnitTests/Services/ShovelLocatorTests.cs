@@ -19,7 +19,7 @@ public class ShovelLocatorTests
 
         Instructions instructions = await InstructionsReader.ReadAsync(stream);
         
-        var unusedLocations = UnusedLocationDetector.DetectUnusedLocations(instructions);
+        var unusedLocations = UnusedLocationDetector.DetectUnusedLocations(instructions, Constants.ShovelLocation);
 
         var usedLocations = new Instructions(
             instructions
@@ -29,9 +29,10 @@ public class ShovelLocatorTests
                 .ToList());
         
         //  Act.
-        KnownCoordinates shovelLocation = ShovelLocator.Locate(usedLocations);
+        KnownCoordinates? shovelLocation = ShovelLocator.Locate(usedLocations);
         
         //  Assert.
+        shovelLocation.Should().NotBeNull();
         shovelLocation.Should().Be(new KnownCoordinates(10185, 13797));
     }
 }

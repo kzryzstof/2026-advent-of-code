@@ -1,15 +1,14 @@
-using System.Runtime.CompilerServices;
 using Octelys.AdventOfCode.LavaFlows.Entities;
 
 namespace Octelys.AdventOfCode.LavaFlows.Services;
 
 public static class UnusedLocationDetector
 {
-   public static HashSet<string> DetectUnusedLocations(Instructions instructions)
+   public static HashSet<string> DetectUnusedLocations(Instructions instructions, string keptLocation)
    {
        var unusedLocationIds = new HashSet<string>();
 
-       foreach (Location location in instructions.Locations.Values.Where(l => !string.Equals(l.Id, Constants.ShovelLocation, StringComparison.OrdinalIgnoreCase)))
+       foreach (Location location in instructions.Locations.Values.Where(l => !string.Equals(l.Id, keptLocation, StringComparison.OrdinalIgnoreCase)))
        {
            bool isUsed = instructions
                    .Locations

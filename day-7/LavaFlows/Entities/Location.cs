@@ -34,8 +34,15 @@ public sealed class Location
         return Coordinates?.ToString() ?? "No Coordinates";
     }
 
-    public KnownCoordinates Resolve(Instructions instructions)
+    public KnownCoordinates? Resolve(Instructions instructions, int depth = 0)
     {
+        Console.WriteLine($"{new string(' ', depth)} Resolving coordinates for location {Id} ({Coordinates.Count} coordinates)");
+        
+        if (Id == Constants.BarrelOfQuantumUncertainty)
+        {
+            
+        }
+        
         if (IsKnown)
         {
             return (KnownCoordinates)Coordinates.First(c => c is KnownCoordinates);
@@ -43,7 +50,7 @@ public sealed class Location
 
         foreach (ICoordinates coordinates in Coordinates)
         {
-            var knownCoordinates = coordinates.Resolve(instructions);
+            ICoordinates? knownCoordinates = coordinates.Resolve(instructions, depth + 1);
 
             if (knownCoordinates is KnownCoordinates kc)
             {
