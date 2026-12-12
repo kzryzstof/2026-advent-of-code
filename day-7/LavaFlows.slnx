@@ -1,0 +1,8 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="LavaFlows\LavaFlows.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="LavaFlows.UnitTests\LavaFlows.UnitTests.csproj" />
+    </Folder>
+</Solution>
