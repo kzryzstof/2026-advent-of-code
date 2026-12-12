@@ -4,5 +4,5 @@ public interface ICoordinates
 {
     bool References(string locationId);
     
-    void Resolve(Instructions instructions, Location location);
+    ICoordinates Resolve(Instructions instructions);
 }

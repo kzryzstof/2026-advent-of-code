@@ -11,8 +11,17 @@ public readonly record struct OffsetFromCoordinates
         return string.Equals(FromId, locationId, StringComparison.OrdinalIgnoreCase);
     }
     
-    public void Resolve(Instructions instructions, Location location)
+    public ICoordinates Resolve(Instructions instructions)
     {
-        throw new NotImplementedException();
+        var fromLocation = instructions.Locations[FromId];
+
+        if (!fromLocation.IsKnown)
+        {
+            fromLocation.Resolve(instructions);
+        }
+
+        var knownCoordinates = fromLocation.KnownCoordinates;
+        
+        return new KnownCoordinates(knownCoordinates.X + Offset.X, knownCoordinates.Y + Offset.Y);
     }
 }

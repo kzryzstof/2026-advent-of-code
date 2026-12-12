@@ -11,8 +11,8 @@ public readonly record struct KnownCoordinates
         return false;
     }
     
-    public void Resolve(Instructions instructions, Location location)
+    public ICoordinates Resolve(Instructions instructions)
     {
-        throw new NotImplementedException();
+        return new KnownCoordinates(X, Y);
     }
 }

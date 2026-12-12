@@ -8,6 +8,8 @@
     &lt;TestId&gt;xUnit::3F5A063C-8773-52A0-88D6-ABB90E37B11B::net11.0::Octelys.AdventOfCode.LavaFlows.UnitTests.IO.InstructionsReaderTests.ReadAsync_EightLocationsReturned&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::3F5A063C-8773-52A0-88D6-ABB90E37B11B::net11.0::Octelys.AdventOfCode.LavaFlows.UnitTests.Services.UnusedLocationDetectorTests.ReadAsync_EightLocationsReturned&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::3F5A063C-8773-52A0-88D6-ABB90E37B11B::net11.0::Octelys.AdventOfCode.LavaFlows.UnitTests.Services.UnusedLocationDetectorTests.DetectUnusedLocations_UnusedLocationReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::3F5A063C-8773-52A0-88D6-ABB90E37B11B::net11.0::Octelys.AdventOfCode.LavaFlows.UnitTests.Services.ShovelLocatorTests.Locate_ShovelLocated&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::3F5A063C-8773-52A0-88D6-ABB90E37B11B::net11.0::Octelys.AdventOfCode.LavaFlows.UnitTests.Services.ShovelLocatorTests&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	
