@@ -6,6 +6,8 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=c9742c98_002D8cf8_002D4c17_002D831f_002D19318968f5af/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ReadAsync_EightLocationsReturned" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
     &lt;TestId&gt;xUnit::3F5A063C-8773-52A0-88D6-ABB90E37B11B::net11.0::Octelys.AdventOfCode.LavaFlows.UnitTests.IO.InstructionsReaderTests.ReadAsync_EightLocationsReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::3F5A063C-8773-52A0-88D6-ABB90E37B11B::net11.0::Octelys.AdventOfCode.LavaFlows.UnitTests.Services.UnusedLocationDetectorTests.ReadAsync_EightLocationsReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::3F5A063C-8773-52A0-88D6-ABB90E37B11B::net11.0::Octelys.AdventOfCode.LavaFlows.UnitTests.Services.UnusedLocationDetectorTests.DetectUnusedLocations_UnusedLocationReturned&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	

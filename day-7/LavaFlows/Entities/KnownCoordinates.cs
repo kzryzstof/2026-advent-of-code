@@ -6,6 +6,11 @@ public readonly record struct KnownCoordinates
     long Y
 ) : ICoordinates
 {
+    public bool References(string locationId)
+    {
+        return false;
+    }
+    
     public void Resolve(Instructions instructions, Location location)
     {
         throw new NotImplementedException();

@@ -6,6 +6,11 @@ public readonly record struct OffsetFromCoordinates
     Offset Offset
 ) : ICoordinates
 {
+    public bool References(string locationId)
+    {
+        return string.Equals(FromId, locationId, StringComparison.OrdinalIgnoreCase);
+    }
+    
     public void Resolve(Instructions instructions, Location location)
     {
         throw new NotImplementedException();

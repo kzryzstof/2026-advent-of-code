@@ -1,5 +1,8 @@
+using System.Diagnostics;
+
 namespace Octelys.AdventOfCode.LavaFlows.Entities;
 
+[DebuggerDisplay("{Id}")]
 public sealed class Location
 {
     public ICoordinates Coordinates { get; private set; }
@@ -8,14 +11,15 @@ public sealed class Location
     
     public string Id { get; }
     
-    public Location(string id, ICoordinates coordinates) : this(id)
-    {
-        Coordinates = coordinates;
-    }
-    
-    public Location(string id)
+    public Location(string id, ICoordinates coordinates)
     {
         Id = id;
+        Coordinates = coordinates;
+    }
+
+    public bool References(string locationId)
+    {
+        return Coordinates.References(locationId);
     }
     
     public void Resolve(KnownCoordinates knownCoordinates)

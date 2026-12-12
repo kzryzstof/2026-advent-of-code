@@ -14,6 +14,6 @@ if (inputStream is null)
     return;
 }
 
-var instructions = await InstructionsReader.ReadAsync(inputStream);
+Instructions instructions = await InstructionsReader.ReadAsync(inputStream);
 
 Console.WriteLine($"[{instructions.Locations.Count}] instructions read.");
