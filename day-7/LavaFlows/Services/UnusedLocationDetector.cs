@@ -11,18 +11,16 @@ public static class UnusedLocationDetector
 
        foreach (Location location in instructions.Locations.Values.Where(l => !string.Equals(l.Id, Constants.ShovelLocation, StringComparison.OrdinalIgnoreCase)))
        {
-           if (location.Coordinates is { } and not KnownCoordinates)
-           {
-               if (instructions
+           bool isUsed = instructions
                    .Locations
                    .Where(l => !string.Equals(l.Key, location.Id, StringComparison.OrdinalIgnoreCase))
-                   .Any(l => l.Value.References(location.Id)))
-               {
-                   continue;
-               }
-               
+                   .Any(l => l.Value.References(location.Id));
+
+           if (!isUsed)
+           {
                unusedLocationIds.Add(location.Id);
            }
+
        }
 
        return unusedLocationIds;

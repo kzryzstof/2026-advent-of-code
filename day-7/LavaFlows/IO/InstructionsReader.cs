@@ -25,7 +25,7 @@ public static class InstructionsReader
                 return new Instructions(allLocations);
             }
 
-            var knownMatch = KnownCoordinatesRegex.Match(line);
+            Match knownMatch = KnownCoordinatesRegex.Match(line);
 
             if (knownMatch.Success)
             {
@@ -33,7 +33,7 @@ public static class InstructionsReader
                 continue;
             }
             
-            var betweenMatch = CoordinatesBetweenRegex.Match(line);
+            Match betweenMatch = CoordinatesBetweenRegex.Match(line);
 
             if (betweenMatch.Success)
             {
@@ -41,7 +41,7 @@ public static class InstructionsReader
                 continue;
             }
             
-            var offsetMatch = OffsetCoordinatesRegex.Match(line);
+            Match offsetMatch = OffsetCoordinatesRegex.Match(line);
             
             if (offsetMatch.Success)
             {
@@ -60,9 +60,8 @@ public static class InstructionsReader
         var x = long.Parse(offsetMatch.Groups["x"].Value);
         var y = long.Parse(offsetMatch.Groups["y"].Value);
         var fromId = offsetMatch.Groups["from"].Value;
-
-        var location = new Location(id, new OffsetFromCoordinates(fromId, new Offset(x, y)));
-        allLocations.Add(location);
+        
+        AddLocation(allLocations, id, new OffsetFromCoordinates(fromId, new Offset(x, y)));
     }
 
     private static void ParseBetweenCoordinates(Match betweenMatch, List<Location> allLocations)
@@ -71,8 +70,7 @@ public static class InstructionsReader
         var fromId = betweenMatch.Groups["from"].Value;
         var toId = betweenMatch.Groups["to"].Value;
 
-        var location = new Location(id, new BetweenCoordinates(fromId, toId));
-        allLocations.Add(location);
+        AddLocation(allLocations, id, new BetweenCoordinates(fromId, toId));
     }
 
     private static void ParseKnownCoordinates(Match knownMatch, List<Location> allLocations)
@@ -81,6 +79,20 @@ public static class InstructionsReader
         var x = long.Parse(knownMatch.Groups["x"].Value);
         var y = long.Parse(knownMatch.Groups["y"].Value);
 
-        allLocations.Add(new Location(id, new KnownCoordinates(x, y)));
+        AddLocation(allLocations, id, new KnownCoordinates(x, y));
+    }
+    
+    private static void AddLocation(List<Location> allLocations, string id, ICoordinates coordinates)
+    {
+        Location? existingLocation = allLocations.FirstOrDefault(l => string.Equals(l.Id, id, StringComparison.OrdinalIgnoreCase));
+        
+        if (existingLocation != null)
+        {
+            existingLocation.Add(coordinates);
+            return;
+        }
+
+        var location = new Location(id, coordinates);
+        allLocations.Add(location);
     }
 }

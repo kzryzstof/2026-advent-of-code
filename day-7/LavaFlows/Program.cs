@@ -16,4 +16,6 @@ if (inputStream is null)
 
 Instructions instructions = await InstructionsReader.ReadAsync(inputStream);
 
-Console.WriteLine($"[{instructions.Locations.Count}] instructions read.");
+var unusedLocations = UnusedLocationDetector.DetectUnusedLocations(instructions);
+
+Console.WriteLine($"[{instructions.Locations.Count}] instructions read ({unusedLocations.Count} are unused).");

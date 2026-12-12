@@ -5,26 +5,28 @@ namespace Octelys.AdventOfCode.LavaFlows.Entities;
 [DebuggerDisplay("{Id}")]
 public sealed class Location
 {
-    public ICoordinates Coordinates { get; private set; }
+    private readonly IList<ICoordinates> _coordinates;
+
+    public IReadOnlyList<ICoordinates> Coordinates => _coordinates.AsReadOnly();
     
-    public bool IsKnown => Coordinates is KnownCoordinates;
+    public bool IsKnown => Coordinates.Any(c => c is KnownCoordinates);
     
     public string Id { get; }
     
     public Location(string id, ICoordinates coordinates)
     {
         Id = id;
-        Coordinates = coordinates;
+        _coordinates = [coordinates];
     }
 
     public bool References(string locationId)
     {
-        return Coordinates.References(locationId);
+        return _coordinates.Any(c => c.References(locationId));
     }
     
-    public void Resolve(KnownCoordinates knownCoordinates)
+    public void Add(ICoordinates coordinates)
     {
-        Coordinates = knownCoordinates;
+        _coordinates.Add(coordinates);
     }
     
     public override string ToString()
