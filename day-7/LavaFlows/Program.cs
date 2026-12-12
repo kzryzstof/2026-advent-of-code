@@ -18,4 +18,11 @@ Instructions instructions = await InstructionsReader.ReadAsync(inputStream);
 
 var unusedLocations = UnusedLocationDetector.DetectUnusedLocations(instructions);
 
-Console.WriteLine($"[{instructions.Locations.Count}] instructions read ({unusedLocations.Count} are unused).");
+var usedLocations = instructions
+    .Locations
+    .Where(l => !unusedLocations.Contains(l.Key))
+    .ToDictionary(l => l.Key, l => l.Value);
+
+var knownLocations = usedLocations.Values.Where(l => l.Coordinates.Any(c => c is KnownCoordinates)).ToList();
+
+Console.WriteLine($"[{instructions.Locations.Count}] instructions read ({unusedLocations.Count} locations are unused, {knownLocations.Count} are known).");
