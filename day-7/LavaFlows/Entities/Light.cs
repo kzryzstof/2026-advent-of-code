@@ -15,9 +15,9 @@ public sealed class Light(string id)
     
     public IReadOnlyList<Light> Connections => _connectedTo.AsReadOnly();
 
-    public Coordinates? WorldCoordinates { get; set; }
+    public KnownCoordinates? WorldCoordinates { get; set; }
     
-    public Coordinates? ObjectCoordinates { get; set; }
+    public KnownCoordinates? ObjectCoordinates { get; set; }
 
     public bool TryGetNextLightToMap(uint depth, out Light? nextLight)
     {

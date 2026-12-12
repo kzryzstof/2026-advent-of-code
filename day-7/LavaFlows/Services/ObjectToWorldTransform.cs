@@ -117,7 +117,7 @@ public readonly record struct ObjectToWorldTransform(
         {
             var sideLength = 1 + allLights.Count(l => l.Depth == light.Depth) / 4;
 
-            light.ObjectCoordinates = new Coordinates(
+            light.ObjectCoordinates = new KnownCoordinates(
                 sideLength - 1 - light.ObjectCoordinates!.Value.X,
                 light.ObjectCoordinates!.Value.Y);
         }
@@ -129,7 +129,7 @@ public readonly record struct ObjectToWorldTransform(
         {
             var sideLength = 1 + allLights.Count(l => l.Depth == light.Depth) / 4;
 
-            light.ObjectCoordinates = new Coordinates(
+            light.ObjectCoordinates = new KnownCoordinates(
                 light.ObjectCoordinates!.Value.X,
                 sideLength - 1 - light.ObjectCoordinates!.Value.Y);
         }
@@ -142,7 +142,7 @@ public readonly record struct ObjectToWorldTransform(
         foreach (Light light in allLights)
         {
             //  (y, n - 1 - x);
-            light.ObjectCoordinates = new Coordinates(
+            light.ObjectCoordinates = new KnownCoordinates(
                 light.ObjectCoordinates!.Value.Y,
                 sideLength - 1 - light.ObjectCoordinates!.Value.X);
         }
@@ -152,7 +152,7 @@ public readonly record struct ObjectToWorldTransform(
     {
         foreach (Light light in allLights)
         {
-            light.ObjectCoordinates = new Coordinates(
+            light.ObjectCoordinates = new KnownCoordinates(
                 light.ObjectCoordinates!.Value.Y,
                 light.ObjectCoordinates!.Value.X);
         }
@@ -160,7 +160,7 @@ public readonly record struct ObjectToWorldTransform(
 
     public void SetWorldCoordinates(Light light)
     {
-        light.WorldCoordinates = new Coordinates(
+        light.WorldCoordinates = new KnownCoordinates(
             light.ObjectCoordinates!.Value.X + DeltaX,
             light.ObjectCoordinates!.Value.Y + DeltaY);
     }

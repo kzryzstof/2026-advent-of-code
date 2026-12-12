@@ -28,7 +28,7 @@ public static class ObjectCoordinatesMapper
         
         do
         {
-            currentLight.ObjectCoordinates = new Coordinates(x, y);
+            currentLight.ObjectCoordinates = new KnownCoordinates(x, y);
 
             if (!currentLight.TryGetNextLightToMap(currentLight.Depth, out Light? nextLight))
             {

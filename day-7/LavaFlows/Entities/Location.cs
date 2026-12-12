@@ -2,23 +2,25 @@ namespace Octelys.AdventOfCode.LavaFlows.Entities;
 
 public sealed class Location
 {
-    public Coordinates? Coordinates { get; private set; }
+    public ICoordinates Coordinates { get; private set; }
     
-    public bool IsResolved => Coordinates != null;
+    public bool IsKnown => Coordinates is KnownCoordinates;
     
-    public Location(Coordinates coordinates)
+    public string Id { get; }
+    
+    public Location(string id, ICoordinates coordinates) : this(id)
     {
         Coordinates = coordinates;
     }
     
-    public Location()
+    public Location(string id)
     {
-        Coordinates = null;
+        Id = id;
     }
     
-    public void Resolve(Coordinates coordinates)
+    public void Resolve(KnownCoordinates knownCoordinates)
     {
-        Coordinates = coordinates;
+        Coordinates = knownCoordinates;
     }
     
     public override string ToString()
