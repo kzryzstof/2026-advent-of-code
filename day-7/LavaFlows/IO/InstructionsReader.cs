@@ -6,15 +6,17 @@ namespace Octelys.AdventOfCode.LavaFlows.IO;
 public static class InstructionsReader
 {
     //  All the known coordinates instructions.
-    private static readonly Regex KnownCoordinatesRegex = new(@"(?<id>\w+) is at (?<x>[-+]?\d+),(?<y>[-+]?\d+)", RegexOptions.Compiled);
-    private static readonly Regex CoordinatesBetweenRegex = new(@"(?<id>\w+) is between (?<from>\w+) and (?<to>\w+)", RegexOptions.Compiled);
-    private static readonly Regex OffsetCoordinatesRegex = new(@"(?<id>\w+) is (?<x>[-+]?\d+),(?<y>[-+]?\d+) from (?<from>\w+)", RegexOptions.Compiled);
+    private static readonly Regex KnownLocationRegex = new(@"(?<id>\w+) is at (?<x>[-+]?\d+),(?<y>[-+]?\d+)", RegexOptions.Compiled);
+    private static readonly Regex BetweenLocationsRegex = new(@"(?<id>\w+) is between (?<from>\w+) and (?<to>\w+)", RegexOptions.Compiled);
+    private static readonly Regex OffsetLocationRegex = new(@"(?<id>\w+) is (?<x>[-+]?\d+),(?<y>[-+]?\d+) from (?<from>\w+)", RegexOptions.Compiled);
+    private static readonly Dictionary<string, LocationId> KnownIds = new();
     
-    public static async Task<Instructions> ReadAsync(Stream fileStream)
+    public static async Task<IReadOnlyCollection<IInstruction>> ReadAsync(Stream fileStream)
     {
         using var reader = new StreamReader(fileStream);
 
-        List<Location> allLocations = [];
+        List<IInstruction> allinstructions = [];
+        uint lineNumber = 0;
 
         do
         {
@@ -22,30 +24,33 @@ public static class InstructionsReader
 
             if (string.IsNullOrWhiteSpace(line))
             {
-                return new Instructions(allLocations);
+                return allinstructions;
             }
 
-            Match knownMatch = KnownCoordinatesRegex.Match(line);
+            lineNumber++;
+
+            Match knownMatch = KnownLocationRegex.Match(line);
 
             if (knownMatch.Success)
             {
-                ParseKnownCoordinates(knownMatch, allLocations);
+                allinstructions.Add(ParseKnownCoordinates(lineNumber, knownMatch));
                 continue;
             }
             
-            Match betweenMatch = CoordinatesBetweenRegex.Match(line);
+            Match betweenMatch = BetweenLocationsRegex.Match(line);
 
             if (betweenMatch.Success)
             {
-                ParseBetweenCoordinates(betweenMatch, allLocations);
+                allinstructions.Add(ParseBetweenCoordinates(lineNumber, betweenMatch));
                 continue;
             }
             
-            Match offsetMatch = OffsetCoordinatesRegex.Match(line);
+            Match offsetMatch = OffsetLocationRegex.Match(line);
             
             if (offsetMatch.Success)
             {
-                ParseOffsetCoordinates(offsetMatch, allLocations);
+                allinstructions.Add(ParseOffsetCoordinates(lineNumber, offsetMatch));
+                //allinstructions.Add(ParseOppositeOffsetCoordinates(lineNumber, offsetMatch));
                 continue;
             }
             
@@ -54,45 +59,64 @@ public static class InstructionsReader
         } while (true);
     }
 
-    private static void ParseOffsetCoordinates(Match offsetMatch, List<Location> allLocations)
+    private static OffsetFromInstruction ParseOffsetCoordinates(uint lineNumber, Match offsetMatch)
     {
-        var id = offsetMatch.Groups["id"].Value;
+        LocationId locationId = GetOrAdd(offsetMatch.Groups["id"].Value);
         var x = long.Parse(offsetMatch.Groups["x"].Value);
         var y = long.Parse(offsetMatch.Groups["y"].Value);
-        var fromId = offsetMatch.Groups["from"].Value;
+        LocationId fromLocationId = GetOrAdd(offsetMatch.Groups["from"].Value);
         
-        AddLocation(allLocations, id, new OffsetFromCoordinates(fromId, new Offset(x, y)));
+        return new OffsetFromInstruction(lineNumber, locationId, fromLocationId, new Offset(x, y));
+        
+        //  Include the opposite offset for the "from" location, so that it can be resolved as well.
+        //  AddLocation(allLocations, fromId, new OffsetFromCoordinates(fromId, id, new Offset(-x, -y)));
+    }
+    
+    private static OffsetFromInstruction ParseOppositeOffsetCoordinates(uint lineNumber, Match offsetMatch)
+    {
+        LocationId locationId = GetOrAdd(offsetMatch.Groups["id"].Value);
+        var x = long.Parse(offsetMatch.Groups["x"].Value);
+        var y = long.Parse(offsetMatch.Groups["y"].Value);
+        LocationId fromLocationId = GetOrAdd(offsetMatch.Groups["from"].Value);
+        
+        return new OffsetFromInstruction(lineNumber, fromLocationId, locationId, new Offset(-x, -y));
+        
+        //  Include the opposite offset for the "from" location, so that it can be resolved as well.
+        //  AddLocation(allLocations, fromId, new OffsetFromCoordinates(fromId, id, new Offset(-x, -y)));
     }
 
-    private static void ParseBetweenCoordinates(Match betweenMatch, List<Location> allLocations)
+    private static BetweenInstruction ParseBetweenCoordinates(uint lineNumber, Match betweenMatch)
     {
-        var id = betweenMatch.Groups["id"].Value;
-        var fromId = betweenMatch.Groups["from"].Value;
-        var toId = betweenMatch.Groups["to"].Value;
+        LocationId locationId = GetOrAdd(betweenMatch.Groups["id"].Value);
+        LocationId fromLocationId = GetOrAdd(betweenMatch.Groups["from"].Value);
+        LocationId toLocationId = GetOrAdd(betweenMatch.Groups["to"].Value);
 
-        AddLocation(allLocations, id, new BetweenCoordinates(fromId, toId));
+        return new BetweenInstruction(lineNumber, locationId, fromLocationId, toLocationId);
+
+        //  -> Not needed for now.
+        //  AddLocation(allLocations, fromId, new ReflectedCoordinates(fromId, id, toId));
+        //  AddLocation(allLocations, toId, new ReflectedCoordinates(toId, fromId, id));
     }
 
-    private static void ParseKnownCoordinates(Match knownMatch, List<Location> allLocations)
+    private static KnownInstruction ParseKnownCoordinates(uint lineNumber, Match knownMatch)
     {
-        var id = knownMatch.Groups["id"].Value;
+        LocationId locationId = GetOrAdd(knownMatch.Groups["id"].Value);
         var x = long.Parse(knownMatch.Groups["x"].Value);
         var y = long.Parse(knownMatch.Groups["y"].Value);
 
-        AddLocation(allLocations, id, new KnownCoordinates(x, y));
+        return new KnownInstruction(lineNumber, locationId, x, y);
     }
-    
-    private static void AddLocation(List<Location> allLocations, string id, ICoordinates coordinates)
+
+    private static LocationId GetOrAdd(string id)
     {
-        Location? existingLocation = allLocations.FirstOrDefault(l => string.Equals(l.Id, id, StringComparison.OrdinalIgnoreCase));
-        
-        if (existingLocation != null)
+        if (KnownIds.TryGetValue(id, out LocationId? knownId))
         {
-            existingLocation.Add(coordinates);
-            return;
+            return knownId;
         }
 
-        var location = new Location(id, coordinates);
-        allLocations.Add(location);
+        var newId = new LocationId(id);
+        KnownIds.Add(id, newId);
+
+        return newId;
     }
 }

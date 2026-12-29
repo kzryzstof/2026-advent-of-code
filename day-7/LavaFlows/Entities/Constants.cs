@@ -2,7 +2,7 @@ namespace Octelys.AdventOfCode.LavaFlows.Entities;
 
 public static class Constants
 {
-    public const string ShovelLocation = "SHOVEL";
+    public static readonly LocationId ShovelLocation = new LocationId("SHOVEL");
     
-    public const string BarrelOfQuantumUncertainty = "X";
+    public static readonly LocationId BarrelOfQuantumUncertainty = new LocationId("X");
 }

@@ -4,10 +4,15 @@ namespace Octelys.AdventOfCode.LavaFlows.Services;
 
 public static class ShovelLocator
 {
-    public static KnownCoordinates? Locate(Instructions instructions)
-    {
-        Location shovelLocation = instructions.Locations[Constants.ShovelLocation];
+    private static readonly Stack<LocationId> QueriedLocations = new ();
+    private static readonly HashSet<LocationId> DeadEnds = new ();
 
-        return shovelLocation.Resolve(instructions);
+    public static KnownInstruction? Locate(Instructions instructions)
+    {
+        //Location shovelLocation = instructions.ByLocationId[Constants.ShovelLocation];
+
+        //return shovelLocation.Resolve(QueriedLocations, DeadEnds, instructions);
+
+        return null;
     }
 }

@@ -4,23 +4,22 @@ namespace Octelys.AdventOfCode.LavaFlows.Services;
 
 public static class UnusedLocationDetector
 {
-   public static HashSet<string> DetectUnusedLocations(Instructions instructions, string keptLocation)
+   public static HashSet<LocationId> DetectUnusedLocations(Instructions instructions, LocationId keptLocation)
    {
-       var unusedLocationIds = new HashSet<string>();
+       var unusedLocationIds = new HashSet<LocationId>();
 
-       foreach (Location location in instructions.Locations.Values.Where(l => !string.Equals(l.Id, keptLocation, StringComparison.OrdinalIgnoreCase)))
-       {
-           bool isUsed = instructions
-                   .Locations
-                   .Where(l => !string.Equals(l.Key, location.Id, StringComparison.OrdinalIgnoreCase))
-                   .Any(l => l.Value.References(location.Id));
-
-           if (!isUsed)
-           {
-               unusedLocationIds.Add(location.Id);
-           }
-
-       }
+       // foreach (Location location in instructions.ByLocationId.Values.Where(l => l.LocationId != keptLocation))
+       // {
+       //     bool isUsed = instructions
+       //             .ByLocationId
+       //             .Where(l => l.Key != location.LocationId)
+       //             .Any(l => l.Value.References(location.LocationId));
+       //
+       //     if (!isUsed)
+       //     {
+       //         unusedLocationIds.Add(location.LocationId);
+       //     }
+       // }
 
        return unusedLocationIds;
    }

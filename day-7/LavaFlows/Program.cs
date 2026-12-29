@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using Octelys.AdventOfCode.LavaFlows.Entities;
+using Octelys.AdventOfCode.LavaFlows.Extensions;
 using Octelys.AdventOfCode.LavaFlows.IO;
 using Octelys.AdventOfCode.LavaFlows.Services;
 
@@ -13,8 +14,13 @@ if (inputStream is null)
     return;
 }
 
-Instructions originalInstructions = await InstructionsReader.ReadAsync(inputStream);
+var instructions = await InstructionsReader.ReadAsync(inputStream);
 
+var uniqueInstructions = instructions.MergeDuplicates();
+
+var allInstructions = new Instructions([..uniqueInstructions]);
+
+/*
 var shovelUnusedLocations = UnusedLocationDetector.DetectUnusedLocations(originalInstructions, Constants.ShovelLocation);
 
 var shovelInstructions = new Instructions(
@@ -29,18 +35,27 @@ Console.WriteLine($"[{originalInstructions.Locations.Count}] instructions read (
 KnownCoordinates? shovelLocation = ShovelLocator.Locate(shovelInstructions);
 
 Console.WriteLine($"Shovel is located at [{shovelLocation!.Value.X},{shovelLocation!.Value.Y}]");
-
+*/
+    
 Console.WriteLine("--------------------------------");
 
-var barrelUnusedLocations = UnusedLocationDetector.DetectUnusedLocations(originalInstructions, Constants.BarrelOfQuantumUncertainty);
+//  --- 
+// var barrelUnusedLocations = UnusedLocationDetector.DetectUnusedLocations(originalInstructions, Constants.BarrelOfQuantumUncertainty);
+//
+// var barrelInstructions = new Instructions(
+//     originalInstructions
+//         .Locations
+//         .Where(l => !barrelUnusedLocations.Contains(l.Key))
+//         .Select(l => l.Value)
+//         .ToList());
 
-var barrelInstructions = new Instructions(
-    originalInstructions
-        .Locations
-        .Where(l => !barrelUnusedLocations.Contains(l.Key))
-        .Select(l => l.Value)
-        .ToList());
+KnownInstruction? barrelLocation = BarrelOfQuantumUncertaintyLocator.Locate(allInstructions);
 
-KnownCoordinates? barrelLocation = BarrelOfQuantumUncertaintyLocator.Locate(barrelInstructions);
-
-Console.WriteLine($"Barrel of quantum uncertainty is located at [{barrelLocation!.Value.X},{barrelLocation!.Value.Y}]");
+if (barrelLocation is null)
+{
+    Console.WriteLine("Could not locate the barrel of quantum uncertainty");
+}
+else
+{
+    Console.WriteLine($"Barrel of quantum uncertainty is located at [{barrelLocation.X},{barrelLocation.Y}]");
+}
