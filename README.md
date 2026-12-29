@@ -12,7 +12,7 @@ Each day lives in its own folder (`day-1`, `day-2`, `day-3`, `day-4`, `day-5`, `
 - `day-4/` – solution for Day 4, Perilous Pier (shortest repeating instruction that prints each barcode). See [`day-4/README.md`](day-4/README.md) for full details.
 - `day-5/` – solution for Day 5, Rhythmic Factory (distinct numbers a microwave can show after three button presses, then after any number of presses on a four-digit screen). See [`day-5/README.md`](day-5/README.md) for full details.
 - `day-6/` – solution for Day 6, Obscured Airfield (the light at the center of a shuffled grid of wired lights). See [`day-6/README.md`](day-6/README.md) for full details.
-- `day-7/` – solution for Day 7, Lava Flows (the coordinates of a shovel, worked out from a chain of relative locations). See [`day-7/README.md`](day-7/README.md) for full details.
+- `day-7/` – solution for Day 7, Lava Flows (the coordinates of a shovel, worked out from a chain of relative locations, then of a barrel whose instructions loop back on themselves). See [`day-7/README.md`](day-7/README.md) for full details.
 
 Each day generally includes:
 
