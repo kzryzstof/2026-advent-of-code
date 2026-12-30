@@ -28,6 +28,22 @@ public static class CircuitRepairer
                 }
             }
             
+            for (uint row = 0; row < circuit.Height; row++)
+            {
+                for (uint column = 0; column < circuit.Width; column++)
+                {
+                    (bool isTraceFound, char newTrace) = TraceDeducer.TryDeduceTrace(circuit, row, column);
+
+                    if (!isTraceFound)
+                    {
+                        continue;
+                    }
+                
+                    circuit[row, column] = newTrace;
+                    tilesRepaired = true;
+                }
+            }
+            
         } while (tilesRepaired);
     }   
 }

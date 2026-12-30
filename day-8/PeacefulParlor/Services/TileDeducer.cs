@@ -26,7 +26,10 @@ public static class TileDeducer
         return (false, Tiles.None);
     }
 
-    private static (bool, char) TryDeduceCornerTile(Circuit circuit, uint row, uint column)
+    private static (bool, char) TryDeduceCornerTile(
+        Circuit circuit,
+        uint row,
+        uint column)
     {
         if (row == 0 && column == 0)
         {
