@@ -18,5 +18,5 @@ CircuitRepairer.Repair(circuit);
 
 long duration = Printer.Print(circuit);
 
-Console.WriteLine($"The total duration is {duration}.");
+Console.WriteLine($"The total duration is {duration} milliseconds.");
 
