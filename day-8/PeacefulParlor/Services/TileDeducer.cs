@@ -2,9 +2,9 @@ using Octelys.AdventOfCode.PeacefulParlor.Entities;
 
 namespace Octelys.AdventOfCode.PeacefulParlor.Services;
 
-public static class Tiler
+public static class TileDeducer
 {
-    public static char FindTile(
+    public static (bool, char) TryDeduceTile(
         Circuit circuit, 
         uint row,
         uint column)
@@ -13,20 +13,20 @@ public static class Tiler
 
         if (currentTile != Tiles.Damaged)
         {
-            return currentTile;
+            return (false, currentTile);
         }
 
-        (bool isCorner, char cornerTile) = TryHandleCorner(circuit, row, column);
+        (bool isCorner, char cornerTile) = TryDeduceCornerTile(circuit, row, column);
         
         if (isCorner)
         {
-            return cornerTile;
+            return (true, cornerTile);
         }
 
-        return Tiles.None;
+        return (false, Tiles.None);
     }
 
-    private static (bool, char) TryHandleCorner(Circuit circuit, uint row, uint column)
+    private static (bool, char) TryDeduceCornerTile(Circuit circuit, uint row, uint column)
     {
         if (row == 0 && column == 0)
         {

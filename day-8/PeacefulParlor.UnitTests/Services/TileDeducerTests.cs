@@ -4,10 +4,10 @@ using Octelys.AdventOfCode.PeacefulParlor.Services;
 
 namespace Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services;
 
-public class TilerTests
+public class TileDeducerTests
 {
     [Fact]
-    public void FindTile_UpperLeftTileIsDamaged_BelowRightReturned()
+    public void TryDeduceTile_UpperLeftTileIsDamaged_BelowRightReturned()
     {
         //  Arrange.
         var tiles = new List<List<char>>
@@ -20,14 +20,14 @@ public class TilerTests
         var circuit = new Circuit(tiles);
 
         //  Act.
-        char tile = Tiler.FindTile(circuit, 0, 0);
+        (bool _, char tile) = TileDeducer.TryDeduceTile(circuit, 0, 0);
 
         //  Assert.
         tile.Should().Be(Tiles.BelowRight);
     }
     
     [Fact]
-    public void FindTile_UpperRightTileIsDamaged_BelowLeftReturned()
+    public void TryDeduceTile_UpperRightTileIsDamaged_BelowLeftReturned()
     {
         //  Arrange.
         var tiles = new List<List<char>>
@@ -40,14 +40,14 @@ public class TilerTests
         var circuit = new Circuit(tiles);
 
         //  Act.
-        char tile = Tiler.FindTile(circuit, 0, 2);
+        (bool _, char tile) = TileDeducer.TryDeduceTile(circuit, 0, 2);
 
         //  Assert.
         tile.Should().Be(Tiles.BelowLeft);
     }
     
     [Fact]
-    public void FindTile_LowerRightTileIsDamaged_AboveLeftReturned()
+    public void TryDeduceTile_LowerRightTileIsDamaged_AboveLeftReturned()
     {
         //  Arrange.
         var tiles = new List<List<char>>
@@ -60,14 +60,14 @@ public class TilerTests
         var circuit = new Circuit(tiles);
 
         //  Act.
-        char tile = Tiler.FindTile(circuit, 2, 2);
+        (bool _, char tile) = TileDeducer.TryDeduceTile(circuit, 2, 2);
 
         //  Assert.
         tile.Should().Be(Tiles.AboveLeft);
     }
     
     [Fact]
-    public void FindTile_LowerLeftTileIsDamaged_AboveRightReturned()
+    public void TryDeduceTile_LowerLeftTileIsDamaged_AboveRightReturned()
     {
         //  Arrange.
         var tiles = new List<List<char>>
@@ -80,7 +80,7 @@ public class TilerTests
         var circuit = new Circuit(tiles);
 
         //  Act.
-        char tile = Tiler.FindTile(circuit, 2, 0);
+        (bool _, char tile) = TileDeducer.TryDeduceTile(circuit, 2, 0);
 
         //  Assert.
         tile.Should().Be(Tiles.AboveRight);
