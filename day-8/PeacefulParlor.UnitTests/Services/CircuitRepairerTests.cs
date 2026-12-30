@@ -30,7 +30,7 @@ public class CircuitRepairerTests
     }
     
     [Fact]
-    public void RepairDamagedTiles_()
+    public void RepairDamagedTiles_CircuitIsExample_CircuitRepaired()
     {
         //  Arrange.
         var tiles = new List<List<char>>
