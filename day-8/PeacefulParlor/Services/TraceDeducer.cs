@@ -70,9 +70,8 @@ public static class TraceDeducer
         var aboveTile = circuit[row - 1, column];
         var belowTile = circuit[row + 1, column];
 
-        bool isAboveTileValid = CanConnectVertically(aboveTile);
-        
-        bool isBelowTileValid = CanConnectVertically(belowTile);
+        bool isAboveTileValid = CanConnectVertically(aboveTile) && aboveTile is Tiles.BelowRight or Tiles.BelowLeft;
+        bool isBelowTileValid = CanConnectVertically(belowTile) && belowTile is Tiles.AboveRight or Tiles.AboveLeft;
 
         if (isAboveTileValid && isBelowTileValid)
         {
@@ -95,8 +94,8 @@ public static class TraceDeducer
         var leftTile = circuit[row, column - 1];
         var rightTile = circuit[row, column + 1];
 
-        bool isLeftTileValid = CanConnectHorizontally(leftTile);
-        bool isRightTileValid = CanConnectHorizontally(rightTile);
+        bool isLeftTileValid = CanConnectHorizontally(leftTile) && leftTile is Tiles.BelowRight or Tiles.AboveRight;
+        bool isRightTileValid = CanConnectHorizontally(rightTile) && rightTile is Tiles.BelowLeft or Tiles.AboveLeft;
 
         if (isLeftTileValid && isRightTileValid)
         {
