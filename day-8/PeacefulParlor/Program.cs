@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using Octelys.AdventOfCode.PeacefulParlor.IO;
+using Octelys.AdventOfCode.PeacefulParlor.Services;
 
 Stream? inputStream = Assembly
     .GetExecutingAssembly()
@@ -12,4 +13,10 @@ if (inputStream is null)
 }
 
 var circuit = await CircuitReader.ReadAsync(inputStream);
+
+CircuitRepairer.Repair(circuit);
+
+long duration = Printer.Print(circuit);
+
+Console.WriteLine($"The total duration is {duration}.");
 

@@ -16,6 +16,10 @@ public static class CircuitRepairer
             {
                 for (uint column = 0; column < circuit.Width; column++)
                 {
+                    if(row == 0 && column == 1)
+                    {
+                    }
+                    
                     (bool isTileFound, char newTile) = TileDeducer.TryDeduceTile(circuit, row, column);
 
                     if (!isTileFound)
