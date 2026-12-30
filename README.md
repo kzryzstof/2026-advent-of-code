@@ -2,7 +2,7 @@
 
 This repository contains my solutions for the **Advent of Code 2026** programming puzzles, implemented in C# on .NET 11.
 
-Each day lives in its own folder (`day-1`, `day-2`, `day-3`, `day-4`, `day-5`, `day-6`, `day-7`, …) with its own solution file, a console application that holds the core logic, and a unit test project.
+Each day lives in its own folder (`day-1`, `day-2`, `day-3`, `day-4`, `day-5`, `day-6`, `day-7`, `day-8`, …) with its own solution file, a console application that holds the core logic, and a unit test project.
 
 ## Structure
 
@@ -13,10 +13,11 @@ Each day lives in its own folder (`day-1`, `day-2`, `day-3`, `day-4`, `day-5`, `
 - `day-5/` – solution for Day 5, Rhythmic Factory (distinct numbers a microwave can show after three button presses, then after any number of presses on a four-digit screen). See [`day-5/README.md`](day-5/README.md) for full details.
 - `day-6/` – solution for Day 6, Obscured Airfield (the light at the center of a shuffled grid of wired lights). See [`day-6/README.md`](day-6/README.md) for full details.
 - `day-7/` – solution for Day 7, Lava Flows (the coordinates of a shovel, worked out from a chain of relative locations). See [`day-7/README.md`](day-7/README.md) for full details. (I got help from Codex for the last equation solving for part 2 - Got stuck for few weeks)
+- `day-8/` – solution for Day 8, Peaceful Parlor (repairing the damaged tiles of a circuit board and working out how long it takes to print; Part 1 so far). See [`day-8/README.md`](day-8/README.md) for full details.
 
 Each day generally includes:
 
-- A console application (`DustyShed`, `FulminatingFarmland`, `FoggyForest`, `PerilousPier`, `RhythmicFactory`, `ObscuredAirfield`, `LavaFlows`, …) with:
+- A console application (`DustyShed`, `FulminatingFarmland`, `FoggyForest`, `PerilousPier`, `RhythmicFactory`, `ObscuredAirfield`, `LavaFlows`, `PeacefulParlor`, …) with:
   - `Program.cs` – the entry point, which reads the input and prints the answers;
   - `IO/` – the reader that parses the puzzle input;
   - `Services/` – the puzzle logic;
