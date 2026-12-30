@@ -16,26 +16,38 @@ public static class Tiler
             return currentTile;
         }
 
+        (bool isCorner, char cornerTile) = TryHandleCorner(circuit, row, column);
+        
+        if (isCorner)
+        {
+            return cornerTile;
+        }
+
+        return Tiles.None;
+    }
+
+    private static (bool, char) TryHandleCorner(Circuit circuit, uint row, uint column)
+    {
         if (row == 0 && column == 0)
         {
-            return Tiles.BelowRight;
+            return (true, Tiles.BelowRight);
         }
         
         if (row == 0 && column == circuit.Width - 1)
         {
-            return Tiles.BelowLeft;
+            return (true, Tiles.BelowLeft);
         }
         
         if (row == circuit.Height - 1 && column == 0)
         {
-            return Tiles.AboveRight;
+            return (true, Tiles.AboveRight);
         }
         
         if (row == circuit.Height - 1 && column == circuit.Width - 1)
         {
-            return Tiles.AboveLeft;
+            return (true, Tiles.AboveLeft);
         }
-        
-        return Tiles.None;
-    } 
+
+        return (false, Tiles.None);
+    }
 }
