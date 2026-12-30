@@ -1,6 +1,7 @@
 using AwesomeAssertions;
 using Octelys.AdventOfCode.PeacefulParlor.Entities;
 using Octelys.AdventOfCode.PeacefulParlor.Services;
+using Octelys.AdventOfCode.PeacefulParlor.UnitTests.Infrastructure.Extensions;
 
 namespace Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services;
 
@@ -10,12 +11,12 @@ public class PrinterTests
     public void Print_CircuitIsSmall_DurationReturned()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { 'F', '-', '7' },
             new () { '|', '#', '|' },
             new () { 'L', '-', 'J' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
@@ -30,7 +31,7 @@ public class PrinterTests
     public void Print_CircuitIsDefault_DurationReturned()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { 'F', '-', '7', '#', 'F', '7' },
             new () { 'L', '.', '.', '.', '.', '.' },
@@ -38,7 +39,7 @@ public class PrinterTests
             new () { 'L', '.', '.', '7', '.', '.' },
             new () { 'F', '.', '.', '.', '.', '.' },
             new () { 'L', '-', 'J', '#', 'L', 'J' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
@@ -54,7 +55,7 @@ public class PrinterTests
     public void Print_CircuitIsLarge_DurationReturned()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new() { 'F', '7', 'F', '-', '.', '.', '.', '.', '.', '7' },
             new() { '|', '|', '|', 'F', '.', '.', '|', 'L', '.', '.' },
@@ -66,7 +67,7 @@ public class PrinterTests
             new() { '|', '|', '|', 'F', '.', '.', '.', 'J', 'L', 'J' },
             new() { '|', '|', '|', '|', '.', '.', '-', '-', '-', '7' },
             new() { 'L', 'J', 'L', 'J', 'L', '-', '-', '-', '-', 'J' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 

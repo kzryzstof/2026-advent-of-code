@@ -1,17 +1,19 @@
+using Octelys.AdventOfCode.PeacefulParlor.Services;
+
 namespace Octelys.AdventOfCode.PeacefulParlor.Entities;
 
 public static class Tiles
 {
-    public const char None = '\0';
+    public static readonly ITile None = (KnownTile)'\0';
     
-    public const char Damaged = '.';
-    public const char Obstruction = '#';
+    public static readonly ITile Damaged = (KnownTile)'.';
+    public static readonly ITile Obstruction = (KnownTile)'#';
         
-    public const char Vertical = '|';
-    public const char Horizontal = '-';
+    public static readonly ITile Vertical = (KnownTile)'|';
+    public static readonly ITile Horizontal = (KnownTile)'-';
         
-    public const char BelowRight = 'F';
-    public const char BelowLeft = '7';
-    public const char AboveRight = 'L';
-    public const char AboveLeft = 'J';  
+    public static readonly ITile BelowRight = (KnownTile)'F';
+    public static readonly  ITile BelowLeft = (KnownTile)'7';
+    public static readonly ITile  AboveRight = (KnownTile)'L';
+    public static readonly ITile AboveLeft = (KnownTile)'J';
 }

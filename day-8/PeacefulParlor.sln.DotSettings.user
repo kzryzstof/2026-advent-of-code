@@ -9,6 +9,9 @@
     &lt;TestId&gt;xUnit::18D5A75F-B4F4-9F26-1BAA-9E3239482E28::net11.0::Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services.PrinterTests.Print_CircuitIsLarge_DurationReturned&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::18D5A75F-B4F4-9F26-1BAA-9E3239482E28::net11.0::Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services.PrinterTests.Print_CircuitIsDefault_DurationReturned&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::18D5A75F-B4F4-9F26-1BAA-9E3239482E28::net11.0::Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services.PrinterTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::18D5A75F-B4F4-9F26-1BAA-9E3239482E28::net11.0::Octelys.AdventOfCode.PeacefulParlor.UnitTests.IO.CircuitReaderTests.ReadAsync_DefaultCircuit_CircuitReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::18D5A75F-B4F4-9F26-1BAA-9E3239482E28::net11.0::Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services.TileDeducerTests.TryDeduceTile_UpperLeftTileIsDamaged_BelowRightReturned&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::18D5A75F-B4F4-9F26-1BAA-9E3239482E28::net11.0::Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services.TileDeducerTests&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;

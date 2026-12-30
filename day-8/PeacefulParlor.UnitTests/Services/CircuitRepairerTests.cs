@@ -1,6 +1,7 @@
 using AwesomeAssertions;
 using Octelys.AdventOfCode.PeacefulParlor.Entities;
 using Octelys.AdventOfCode.PeacefulParlor.Services;
+using Octelys.AdventOfCode.PeacefulParlor.UnitTests.Infrastructure.Extensions;
 
 namespace Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services;
 
@@ -10,12 +11,12 @@ public class CircuitRepairerTests
     public void RepairDamagedTiles_CircuitIsSmall_CircuitRepaired()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { '.', '.', '.' },
             new () { '.', '#', '.' },
             new () { '.', '.', '.' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
@@ -24,16 +25,16 @@ public class CircuitRepairerTests
 
         //  Assert.
         circuit.Tiles.Count.Should().Be(3);
-        circuit.Tiles[0].Should().BeEquivalentTo(new List<char> { 'F', '-', '7' });
-        circuit.Tiles[1].Should().BeEquivalentTo(new List<char> { '|', '#', '|' });
-        circuit.Tiles[2].Should().BeEquivalentTo(new List<char> { 'L', '-', 'J' });
+        circuit.Tiles[0].Should().BeEquivalentTo(new List<KnownTile> { 'F', '-', '7' });
+        circuit.Tiles[1].Should().BeEquivalentTo(new List<KnownTile> { '|', '#', '|' });
+        circuit.Tiles[2].Should().BeEquivalentTo(new List<KnownTile> { 'L', '-', 'J' });
     }
     
     [Fact]
     public void RepairDamagedTiles_CircuitIsExample_CircuitRepaired()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { '.', '.', '.', '#', '.', '.' },
             new () { '.', '.', '.', '.', '.', '.' },
@@ -41,7 +42,7 @@ public class CircuitRepairerTests
             new () { 'L', '.', '.', '7', '.', '.' },
             new () { '.', '.', '.', '.', '.', '.' },
             new () { '.', '.', '.', '#', '.', '.' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
@@ -50,19 +51,19 @@ public class CircuitRepairerTests
 
         //  Assert.
         circuit.Tiles.Count.Should().Be(6);
-        circuit.Tiles[0].Should().BeEquivalentTo(new List<char> { 'F', '-', '7', '#', 'F', '7' });
-        circuit.Tiles[1].Should().BeEquivalentTo(new List<char> { 'L', '.', '.', '.', '.', '.' });
-        circuit.Tiles[2].Should().BeEquivalentTo(new List<char> { 'F', '.', '.', 'J', 'F', '.' });
-        circuit.Tiles[3].Should().BeEquivalentTo(new List<char> { 'L', '.', '.', '7', '.', '.' });
-        circuit.Tiles[4].Should().BeEquivalentTo(new List<char> { 'F', '.', '.', '.', '.', '.' });
-        circuit.Tiles[5].Should().BeEquivalentTo(new List<char> { 'L', '-', 'J', '#', 'L', 'J' });
+        circuit.Tiles[0].Should().BeEquivalentTo(new List<KnownTile> { 'F', '-', '7', '#', 'F', '7' });
+        circuit.Tiles[1].Should().BeEquivalentTo(new List<KnownTile> { 'L', '.', '.', '.', '.', '.' });
+        circuit.Tiles[2].Should().BeEquivalentTo(new List<KnownTile> { 'F', '.', '.', 'J', 'F', '.' });
+        circuit.Tiles[3].Should().BeEquivalentTo(new List<KnownTile> { 'L', '.', '.', '7', '.', '.' });
+        circuit.Tiles[4].Should().BeEquivalentTo(new List<KnownTile> { 'F', '.', '.', '.', '.', '.' });
+        circuit.Tiles[5].Should().BeEquivalentTo(new List<KnownTile> { 'L', '-', 'J', '#', 'L', 'J' });
     }
 
     [Fact]
     public void RepairDamagedTiles_CircuitIsLarge_CircuitRepaired()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
             new () { '.', '|', '.', 'F', '.', '.', '|', '.', '.', '.' },
@@ -74,7 +75,7 @@ public class CircuitRepairerTests
             new () { '|', '.', '.', '.', '.', '.', '.', '.', '.', '.' },
             new () { '.', '.', '|', '|', '.', '.', '-', '.', '-', '.' },
             new () { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
@@ -83,15 +84,45 @@ public class CircuitRepairerTests
 
         //  Assert.
         circuit.Tiles.Count.Should().Be(10);
-        circuit.Tiles[0].Should().BeEquivalentTo(new List<char> { 'F', '7', 'F', '-', '.', '.', '.', '.', '.', '7' });
-        circuit.Tiles[1].Should().BeEquivalentTo(new List<char> { '|', '|', '|', 'F', '.', '.', '|', 'L', '.', '.' });
-        circuit.Tiles[2].Should().BeEquivalentTo(new List<char> { '.', '.', '|', '|', 'F', 'J', 'L', '-', '.', '.' });
-        circuit.Tiles[3].Should().BeEquivalentTo(new List<char> { '.', '.', '.', 'L', 'J', 'F', '-', '.', '.', 'J' });
-        circuit.Tiles[4].Should().BeEquivalentTo(new List<char> { 'L', '.', '.', '7', '#', 'L', '.', '.', '-', '7' });
-        circuit.Tiles[5].Should().BeEquivalentTo(new List<char> { 'F', '.', '.', 'J', 'F', '-', '.', 'F', '7', '|' });
-        circuit.Tiles[6].Should().BeEquivalentTo(new List<char> { '|', 'F', '7', '#', 'L', '.', '.', '|', '|', '|' });
-        circuit.Tiles[7].Should().BeEquivalentTo(new List<char> { '|', '|', '|', 'F', '.', '.', '.', 'J', 'L', 'J' });
-        circuit.Tiles[8].Should().BeEquivalentTo(new List<char> { '|', '|', '|', '|', '.', '.', '-', '-', '-', '7' });
-        circuit.Tiles[9].Should().BeEquivalentTo(new List<char> { 'L', 'J', 'L', 'J', 'L', '-', '-', '-', '-', 'J' });
+        circuit.Tiles[0].Should().BeEquivalentTo(new List<KnownTile> { 'F', '7', 'F', '-', '.', '.', '.', '.', '.', '7' });
+        circuit.Tiles[1].Should().BeEquivalentTo(new List<KnownTile> { '|', '|', '|', 'F', '.', '.', '|', 'L', '.', '.' });
+        circuit.Tiles[2].Should().BeEquivalentTo(new List<KnownTile> { '.', '.', '|', '|', 'F', 'J', 'L', '-', '.', '.' });
+        circuit.Tiles[3].Should().BeEquivalentTo(new List<KnownTile> { '.', '.', '.', 'L', 'J', 'F', '-', '.', '.', 'J' });
+        circuit.Tiles[4].Should().BeEquivalentTo(new List<KnownTile> { 'L', '.', '.', '7', '#', 'L', '.', '.', '-', '7' });
+        circuit.Tiles[5].Should().BeEquivalentTo(new List<KnownTile> { 'F', '.', '.', 'J', 'F', '-', '.', 'F', '7', '|' });
+        circuit.Tiles[6].Should().BeEquivalentTo(new List<KnownTile> { '|', 'F', '7', '#', 'L', '.', '.', '|', '|', '|' });
+        circuit.Tiles[7].Should().BeEquivalentTo(new List<KnownTile> { '|', '|', '|', 'F', '.', '.', '.', 'J', 'L', 'J' });
+        circuit.Tiles[8].Should().BeEquivalentTo(new List<KnownTile> { '|', '|', '|', '|', '.', '.', '-', '-', '-', '7' });
+        circuit.Tiles[9].Should().BeEquivalentTo(new List<KnownTile> { 'L', 'J', 'L', 'J', 'L', '-', '-', '-', '-', 'J' });
+    }
+    
+    [Fact]
+    public void CloseLoop_CircuitIsExample_CircuitClosed()
+    {
+        //  Arrange.
+        var tiles = new List<List<KnownTile>>
+        {
+            new () { 'F', '-', '7', '#', 'F', '7' },
+            new () { 'L', '.', '.', '.', '.', '.' },
+            new () { 'F', '.', '.', 'J', 'F', '.' },
+            new () { 'L', '.', '.', '7', '.', '.' },
+            new () { 'F', '.', '.', '.', '.', '.' },
+            new () { 'L', '-', 'J', '#', 'L', 'J' }
+        }.ToTiles();
+
+        var circuit = new Circuit(tiles);
+        CircuitRepairer.Repair(circuit);
+        
+        //  Act.
+        CircuitRepairer.CloseLoop(circuit);
+
+        //  Assert.
+        circuit.Tiles.Count.Should().Be(6);
+        circuit.Tiles[0].Should().BeEquivalentTo(new List<KnownTile> { 'F', '-', '7', '#', 'F', '7' });
+        circuit.Tiles[1].Should().BeEquivalentTo(new List<KnownTile> { 'L', '.', '.', '.', '.', '.' });
+        circuit.Tiles[2].Should().BeEquivalentTo(new List<KnownTile> { 'F', '.', '.', 'J', 'F', '.' });
+        circuit.Tiles[3].Should().BeEquivalentTo(new List<KnownTile> { 'L', '.', '.', '7', '.', '.' });
+        circuit.Tiles[4].Should().BeEquivalentTo(new List<KnownTile> { 'F', '.', '.', '.', '.', '.' });
+        circuit.Tiles[5].Should().BeEquivalentTo(new List<KnownTile> { 'L', '-', 'J', '#', 'L', 'J' });
     }
 }

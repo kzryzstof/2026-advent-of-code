@@ -16,6 +16,8 @@ var circuit = await CircuitReader.ReadAsync(inputStream);
 
 CircuitRepairer.Repair(circuit);
 
+CircuitRepairer.CloseLoop(circuit);
+
 long duration = Printer.Print(circuit);
 
 Console.WriteLine($"The total duration is {duration} milliseconds.");

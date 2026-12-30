@@ -1,4 +1,5 @@
 using Octelys.AdventOfCode.PeacefulParlor.Entities;
+using Octelys.AdventOfCode.PeacefulParlor.Services;
 
 namespace Octelys.AdventOfCode.PeacefulParlor.IO;
 
@@ -8,7 +9,7 @@ public static class CircuitReader
     {
         using var reader = new StreamReader(fileStream);
 
-        List<List<char>> tiles = [];
+        List<List<ITile>> tiles = [];
 
         do
         {
@@ -19,7 +20,7 @@ public static class CircuitReader
                 return new Circuit(tiles);
             }
 
-            tiles.Add([.. line]);
+            tiles.Add([.. line.Select(c => new KnownTile(c) as ITile)]);
 
         } while (true);
     }

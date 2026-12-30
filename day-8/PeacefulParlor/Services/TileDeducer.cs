@@ -4,27 +4,19 @@ namespace Octelys.AdventOfCode.PeacefulParlor.Services;
 
 public static class TileDeducer
 {
-    private enum TileDirection
-    {
-        Above,
-        Below,
-        Left,
-        Right
-    }
-    
-    public static (bool, char) TryDeduceTile(
+    public static (bool, ITile) TryDeduceTile(
         Circuit circuit, 
         uint row,
         uint column)
     {
         var currentTile = circuit[row, column];
 
-        if (currentTile != Tiles.Damaged)
+        if (currentTile.IsNot(Tiles.Damaged))
         {
             return (false, currentTile);
         }
 
-        (bool isCorner, char cornerTile) = TryDeduceCornerTile(circuit, row, column);
+        (bool isCorner, ITile cornerTile) = TryDeduceCornerTile(circuit, row, column);
         
         if (isCorner)
         {
@@ -48,7 +40,16 @@ public static class TileDeducer
         return (true, connectingTile);
     }
 
-    private static (bool, char) TryDeduceCornerTile(
+    public static bool TestDeduceTile(
+        Circuit circuit, 
+        uint row,
+        uint column,
+        ITile testTile)
+    {
+        return CanConnectKnownTiles(circuit, row, column, testTile);
+    }
+    
+    private static (bool, ITile) TryDeduceCornerTile(
         Circuit circuit,
         uint row,
         uint column)
@@ -79,30 +80,31 @@ public static class TileDeducer
     private static uint CountConnectingTiles(
         Circuit circuit,
         uint row,
-        uint column)
+        uint column,
+        bool includeDamaged = true)
     {
         uint count = 0;
 
         // Check the above tile.
-        if (row > 0 && circuit[row - 1, column] is Tiles.Vertical or Tiles.BelowRight or Tiles.BelowLeft or Tiles.Damaged)
+        if (row > 0 && CanConnectAboveTile(circuit[row - 1, column], includeDamaged))
         {
             count++;
         }
 
         // Check the below tile.
-        if (row < circuit.Height - 1 && circuit[row + 1, column] is Tiles.Vertical or Tiles.AboveRight or Tiles.AboveLeft or Tiles.Damaged)
+        if (row < circuit.Height - 1 && CanConnectBelowTile(circuit[row + 1, column], includeDamaged))
         {
             count++;
         }
 
         // Check the left tile.
-        if (column > 0 && circuit[row, column - 1] is Tiles.Horizontal or Tiles.BelowRight or Tiles.AboveRight or Tiles.Damaged)
+        if (column > 0 && CanConnectLeftTile(circuit[row, column - 1], includeDamaged))
         {
             count++;
         }
 
         // Check the right tile.
-        if (column < circuit.Width - 1 && circuit[row, column + 1] is Tiles.Horizontal or Tiles.BelowLeft or Tiles.AboveLeft or Tiles.Damaged)
+        if (column < circuit.Width - 1 && CanConnectRightTile(circuit[row, column + 1], includeDamaged))
         {
             count++;
         }
@@ -110,7 +112,8 @@ public static class TileDeducer
         return count;
     }
 
-    private static char FindConnectableTile(ICollection<TileDirection> availableTiles)
+    private static ITile FindConnectableTile(
+        ICollection<TileDirection> availableTiles)
     {
         if (availableTiles.Any(t => t == TileDirection.Above))
         {
@@ -154,13 +157,13 @@ public static class TileDeducer
         return Tiles.None;
     }
     
-    private static char FindConnectingTile(
+    private static ITile FindConnectingTile(
         Circuit circuit,
         uint row,
         uint column)
     {
         //  Finds all the undamaged tiles around the current tile.
-        (bool knownTilesConnect, char newTile) = TryConnectKnownTiles(circuit, row, column);
+        (bool knownTilesConnect, ITile newTile) = TryConnectKnownTiles(circuit, row, column);
         
         if (knownTilesConnect)
         {
@@ -177,7 +180,7 @@ public static class TileDeducer
         return Tiles.None;
     }
 
-    private static (bool, char) TryConnectKnownTiles(
+    private static (bool, ITile) TryConnectKnownTiles(
         Circuit circuit,
         uint row,
         uint column)
@@ -198,7 +201,7 @@ public static class TileDeducer
         {
             var tile = FindConnectableTile([.. undamagedTiles.Select(connectedTile => connectedTile.Key)]);
 
-            if (tile != Tiles.None)
+            if (tile.IsNot(Tiles.None))
             {
                 return (true, tile);
             }
@@ -207,7 +210,7 @@ public static class TileDeducer
         return (false, Tiles.None);
     }
     
-    private static (bool, char) TryConnectDamagedTiles(
+    private static (bool, ITile) TryConnectDamagedTiles(
         Circuit circuit,
         uint row,
         uint column)
@@ -234,7 +237,6 @@ public static class TileDeducer
         
         if (row > 0 && CanConnectAboveTile(circuit[row - 1, column], true))
         {
-            
             if (column > 0 && CanConnectLeftTile(circuit[row, column - 1], true))
             {
                 return (true, Tiles.AboveLeft);
@@ -277,43 +279,109 @@ public static class TileDeducer
         return (false, Tiles.None);
     }
 
-    private static bool CanConnectAboveTile(char tile, bool includeDamaged = false)
+    private static bool CanConnectAboveTile(
+        ITile tile,
+        bool includeDamaged = false)
     {
         if (!includeDamaged)
         {
-            return tile is Tiles.Vertical or Tiles.BelowRight or Tiles.BelowLeft;
+            return tile.IsAny(Tiles.Vertical, Tiles.BelowRight, Tiles.BelowLeft);
         }
         
-        return tile is Tiles.Vertical or Tiles.BelowRight or Tiles.BelowLeft or Tiles.Damaged;
+        return tile.IsAny(Tiles.Vertical, Tiles.BelowRight, Tiles.BelowLeft, Tiles.Damaged);
     }
     
-    private static bool CanConnectBelowTile(char tile, bool includeDamaged = false)
+    private static bool CanConnectBelowTile(
+        ITile tile,
+        bool includeDamaged = false)
     {
         if (!includeDamaged)
         {
-            return tile is Tiles.Vertical or Tiles.AboveRight or Tiles.AboveLeft;
+            return tile.IsAny(Tiles.Vertical, Tiles.AboveRight, Tiles.AboveLeft);
         }
         
-        return tile is Tiles.Vertical or Tiles.AboveRight or Tiles.AboveLeft or Tiles.Damaged;
+        return tile.IsAny(Tiles.Vertical, Tiles.AboveRight, Tiles.AboveLeft, Tiles.Damaged);
     }
     
-    private static bool CanConnectLeftTile(char tile, bool includeDamaged = false)
+    private static bool CanConnectLeftTile(
+        ITile tile,
+        bool includeDamaged = false)
     {
         if (!includeDamaged)
         {
-            return tile is Tiles.Horizontal or Tiles.BelowRight or Tiles.AboveRight;
+            return tile.IsAny(Tiles.Horizontal, Tiles.BelowRight, Tiles.AboveRight);
         }
 
-        return tile is Tiles.Horizontal or Tiles.BelowRight or Tiles.AboveRight or Tiles.Damaged;
+        return tile.IsAny(Tiles.Horizontal, Tiles.BelowRight, Tiles.AboveRight, Tiles.Damaged);
     }
     
-    private static bool CanConnectRightTile(char tile, bool includeDamaged = false)
+    private static bool CanConnectRightTile(
+        ITile tile,
+        bool includeDamaged = false)
     {
         if (!includeDamaged)
         {
-            return tile is Tiles.Horizontal or Tiles.BelowLeft or Tiles.AboveLeft;
+            return tile.IsAny(Tiles.Horizontal, Tiles.BelowLeft, Tiles.AboveLeft);
         }
         
-        return tile is Tiles.Horizontal or Tiles.BelowLeft or Tiles.AboveLeft or Tiles.Damaged;
+        return tile.IsAny(Tiles.Horizontal, Tiles.BelowLeft, Tiles.AboveLeft, Tiles.Damaged);
+    }
+    
+    private static bool CanConnectKnownTiles(
+        Circuit circuit,
+        uint row,
+        uint column,
+        ITile testTile)
+    {
+        Dictionary<TileDirection, bool?> candidateTileConnections = [];
+        candidateTileConnections[TileDirection.Above] = row == 0 ? null : CanConnectAboveTile(testTile, circuit[row - 1, column]);
+        candidateTileConnections[TileDirection.Below] = row == circuit.Height - 1 ? null : CanConnectBelowTile(testTile, circuit[row + 1, column]);
+        candidateTileConnections[TileDirection.Left] = column == 0 ? null : CanConnectLeftTile(testTile, circuit[row, column - 1]);
+        candidateTileConnections[TileDirection.Right] = column == circuit.Width - 1 ? null : CanConnectRightTile(testTile, circuit[row, column + 1]);
+
+        //  Finds out if we can connect 2 undamaged tiles.
+        var includingDamagedTiles = candidateTileConnections
+            .Where(connectedTile => connectedTile.Value == true)
+            .ToList();
+
+        return includingDamagedTiles.Count != 0;
+    }
+    
+    private static bool CanConnectAboveTile(
+        ITile testTile,
+        ITile tile)
+    {
+        return IsAllowedNeighbour(testTile, TileDirection.Above, tile);
+    }
+    
+    private static bool CanConnectBelowTile(
+        ITile testTile,
+        ITile tile)
+    {
+        return IsAllowedNeighbour(testTile, TileDirection.Below, tile);
+    }
+    
+    private static bool CanConnectLeftTile(
+        ITile testTile,
+        ITile tile)
+    {
+        return IsAllowedNeighbour(testTile, TileDirection.Left, tile);
+    }
+    
+    private static bool CanConnectRightTile(
+        ITile testTile,
+        ITile tile)
+    {
+        return IsAllowedNeighbour(testTile, TileDirection.Right, tile);
+    }
+    
+    private static bool IsAllowedNeighbour(
+        ITile testTile,
+        TileDirection direction,
+        ITile tile)
+    {
+        return TileConnections.Allowed.TryGetValue(testTile, out var sides)
+            && sides.TryGetValue(direction, out var allowedTiles)
+            && allowedTiles.Contains(tile);
     }
 }

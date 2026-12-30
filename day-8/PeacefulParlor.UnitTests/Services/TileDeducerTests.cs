@@ -1,6 +1,7 @@
 using AwesomeAssertions;
 using Octelys.AdventOfCode.PeacefulParlor.Entities;
 using Octelys.AdventOfCode.PeacefulParlor.Services;
+using Octelys.AdventOfCode.PeacefulParlor.UnitTests.Infrastructure.Extensions;
 
 namespace Octelys.AdventOfCode.PeacefulParlor.UnitTests.Services;
 
@@ -10,17 +11,17 @@ public class TileDeducerTests
     public void TryDeduceTile_UpperLeftTileIsDamaged_BelowRightReturned()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { '.', '.', '.' },
             new () { '.', '.', '.' },
             new () { '.', '.', '.' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
         //  Act.
-        (bool _, char tile) = TileDeducer.TryDeduceTile(circuit, 0, 0);
+        (bool _, ITile tile) = TileDeducer.TryDeduceTile(circuit, 0, 0);
 
         //  Assert.
         tile.Should().Be(Tiles.BelowRight);
@@ -30,17 +31,17 @@ public class TileDeducerTests
     public void TryDeduceTile_UpperRightTileIsDamaged_BelowLeftReturned()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { '.', '.', '.' },
             new () { '.', '.', '.' },
             new () { '.', '.', '.' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
         //  Act.
-        (bool _, char tile) = TileDeducer.TryDeduceTile(circuit, 0, 2);
+        (bool _, ITile tile) = TileDeducer.TryDeduceTile(circuit, 0, 2);
 
         //  Assert.
         tile.Should().Be(Tiles.BelowLeft);
@@ -50,17 +51,17 @@ public class TileDeducerTests
     public void TryDeduceTile_LowerRightTileIsDamaged_AboveLeftReturned()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { '.', '.', '.' },
             new () { '.', '.', '.' },
             new () { '.', '.', '.' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
         //  Act.
-        (bool _, char tile) = TileDeducer.TryDeduceTile(circuit, 2, 2);
+        (bool _, ITile tile) = TileDeducer.TryDeduceTile(circuit, 2, 2);
 
         //  Assert.
         tile.Should().Be(Tiles.AboveLeft);
@@ -70,17 +71,17 @@ public class TileDeducerTests
     public void TryDeduceTile_LowerLeftTileIsDamaged_AboveRightReturned()
     {
         //  Arrange.
-        var tiles = new List<List<char>>
+        var tiles = new List<List<KnownTile>>
         {
             new () { '.', '.', '.' },
             new () { '.', '.', '.' },
             new () { '.', '.', '.' }
-        };
+        }.ToTiles();
 
         var circuit = new Circuit(tiles);
 
         //  Act.
-        (bool _, char tile) = TileDeducer.TryDeduceTile(circuit, 2, 0);
+        (bool _, ITile tile) = TileDeducer.TryDeduceTile(circuit, 2, 0);
 
         //  Assert.
         tile.Should().Be(Tiles.AboveRight);

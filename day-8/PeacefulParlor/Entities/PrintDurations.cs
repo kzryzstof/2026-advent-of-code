@@ -1,8 +1,10 @@
+using Octelys.AdventOfCode.PeacefulParlor.Services;
+
 namespace Octelys.AdventOfCode.PeacefulParlor.Entities;
 
 public static class PrintDurations
 {
-    public static readonly Dictionary<char, int> Durations = new()
+    public static readonly Dictionary<ITile, int> Durations = new()
     {
         { Tiles.Vertical, 2 },
         { Tiles.Horizontal, 3 },
