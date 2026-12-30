@@ -50,11 +50,11 @@ public class CircuitRepairerTests
 
         //  Assert.
         circuit.Tiles.Count.Should().Be(6);
-        circuit.Tiles[0].Should().BeEquivalentTo(new List<char> { 'F', '.', '.', '#', '.', '7' });
-        circuit.Tiles[1].Should().BeEquivalentTo(new List<char> { '.', '.', '.', '.', '.', '.' });
-        circuit.Tiles[2].Should().BeEquivalentTo(new List<char> { 'F', '.', '.', '.', 'F', '.' });
+        circuit.Tiles[0].Should().BeEquivalentTo(new List<char> { 'F', '-', '7', '#', 'F', '7' });
+        circuit.Tiles[1].Should().BeEquivalentTo(new List<char> { 'L', '.', '.', '.', '.', '.' });
+        circuit.Tiles[2].Should().BeEquivalentTo(new List<char> { 'F', '.', '.', 'J', 'F', '.' });
         circuit.Tiles[3].Should().BeEquivalentTo(new List<char> { 'L', '.', '.', '7', '.', '.' });
-        circuit.Tiles[4].Should().BeEquivalentTo(new List<char> { '.', '.', '.', '.', '.', '.' });
-        circuit.Tiles[5].Should().BeEquivalentTo(new List<char> { 'L', '.', '.', '#', '.', 'J' });
+        circuit.Tiles[4].Should().BeEquivalentTo(new List<char> { 'F', '.', '.', '.', '.', '.' });
+        circuit.Tiles[5].Should().BeEquivalentTo(new List<char> { 'L', '-', 'J', '#', 'L', 'J' });
     }
 }
