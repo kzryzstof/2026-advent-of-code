@@ -192,12 +192,13 @@ public static class CircuitRepairer
 
         DamagedTileState currentTileStatus = damagedTilesStatus[currentDamagedTileStatusIndex];
 
-        bool fit = false;
+        bool isRepaired = false;
         
-        for (int candidateIndex = 0; candidateIndex < currentTileStatus.Candidates.Count && !fit; candidateIndex++)
+        for (int candidateIndex = 0; candidateIndex < currentTileStatus.Candidates.Count && !isRepaired; candidateIndex++)
         {
             ITile currentTile = currentTileStatus.Candidates[candidateIndex];
-            
+
+            Console.WriteLine();
             Console.WriteLine($"[{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Testing tile {currentTile} at location.");
             
             var tileConnects = TileDeducer.TestTile(
@@ -234,20 +235,20 @@ public static class CircuitRepairer
             
             Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} does not create a closed loop.");
 
-            fit = RepairDamageTile(
+            isRepaired = RepairDamageTile(
                 circuit,
                 currentDamagedTileStatusIndex + 1,
                 damagedTilesStatus);
         }
 
-        if (!fit)
+        if (!isRepaired)
         {
             //  No tile fits. Reset the current tile to damaged.
             circuit[currentTileStatus.Location.Row, currentTileStatus.Location.Column] =
                 new DamagedTile(currentTileStatus.Candidates);
         }
 
-        return fit;
+        return isRepaired;
     }
     
     private static Circuit InitializeCandidateTiles(Circuit circuit)

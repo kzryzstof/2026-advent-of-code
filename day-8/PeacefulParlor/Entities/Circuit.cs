@@ -31,7 +31,7 @@ public sealed class Circuit
         Tiles = tiles;
         
         _expectedTiles = (uint)Tiles
-            .Count(t => !t.Any(t2 => t2.IsNot(Octelys.AdventOfCode.PeacefulParlor.Entities.Tiles.Obstacle)));
+            .Sum(t => t.Count(t2 => !t2.IsObstacle));
     }
     
     public Circuit Clone()
@@ -43,8 +43,6 @@ public sealed class Circuit
     public override string ToString()
     {
         StringBuilder sb = new StringBuilder();
-        
-        sb.AppendLine($"Circuit: {Height} rows, {Width} columns");
         
         foreach (var row in Tiles)
         {
