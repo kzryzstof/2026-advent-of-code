@@ -1,4 +1,4 @@
-# Day 8 — Peaceful Parlor
+# Day 9 — Peaceful Parlor
 
 ## Problem
 
@@ -37,7 +37,7 @@ The solution is a .NET 11 console application (`PeacefulParlor`) with a
 unit test project (`PeacefulParlor.UnitTests`).
 
 ```
-day-8/
+day-9/
 ├── PeacefulParlor/
 │   ├── Program.cs                    # Entry point: reads the circuit, repairs it, prints the print duration
 │   ├── Entities/Circuit.cs           # The grid of tiles, indexed by row and column
