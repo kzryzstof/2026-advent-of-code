@@ -52,11 +52,11 @@ public sealed class Circuit
         return sb.ToString();
     }
     
-    public bool IsClosedLoopValid()
+    public bool IsClosedLoopValid(Location location)
     {
-        List<Location> visitedLocations = [];
+        HashSet<Location> visitedLocations = [];
         
-        Location firstLocation = new Location(0,0);
+        Location firstLocation = location;
         
         ITile firstTile = this[firstLocation];
         visitedLocations.Add(firstLocation);

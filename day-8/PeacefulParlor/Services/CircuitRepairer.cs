@@ -222,7 +222,7 @@ public static class CircuitRepairer
 
             //Console.WriteLine(circuit);
             
-            if (!circuit.IsClosedLoopValid())
+            if (!circuit.IsClosedLoopValid(currentTileStatus.Location))
             {
                 //Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} creates in the closed loop.");
 
