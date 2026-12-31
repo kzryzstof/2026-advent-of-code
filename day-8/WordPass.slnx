@@ -1,0 +1,8 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="WordPass\WordPass.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="WordPass.UnitTests\WordPass.UnitTests.csproj" />
+    </Folder>
+</Solution>
