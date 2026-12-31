@@ -13,10 +13,10 @@ public static class TileConnections
             Tiles.Horizontal, [TileDirection.Left, TileDirection.Right]
         },
         {
-            Tiles.BelowRight, [TileDirection.Below, TileDirection.Right]
+            Tiles.BelowRight, [TileDirection.Right, TileDirection.Below]
         },
         {
-            Tiles.BelowLeft, [ TileDirection.Below, TileDirection.Left]
+            Tiles.BelowLeft, [ TileDirection.Left, TileDirection.Below]
         },
         {
             Tiles.AboveRight, [ TileDirection.Above, TileDirection.Right ]

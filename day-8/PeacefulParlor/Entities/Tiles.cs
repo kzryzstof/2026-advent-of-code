@@ -7,7 +7,7 @@ public static class Tiles
     public static readonly ITile None = (KnownTile)'\0';
     
     public static readonly ITile Damaged = (KnownTile)'.';
-    public static readonly ITile Obstruction = (KnownTile)'#';
+    public static readonly ITile Obstacle = (KnownTile)'#';
         
     public static readonly ITile Vertical = (KnownTile)'|';
     public static readonly ITile Horizontal = (KnownTile)'-';

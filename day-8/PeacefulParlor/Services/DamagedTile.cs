@@ -6,9 +6,18 @@ public readonly record struct DamagedTile(
     List<ITile> Values
 ) : ITile
 {
+    public bool IsDamaged => true;
+    
+    public bool IsObstacle => false;
+
     public bool Is(ITile tile)
     {
-        if (tile.Is(Tiles.Obstruction))
+        if (tile.Is(Tiles.Damaged))
+        {
+            return true;
+        }
+
+        if (tile.Is(Tiles.Obstacle))
         {
             return false;
         }
@@ -18,6 +27,11 @@ public readonly record struct DamagedTile(
 
     public bool IsNot(ITile tile)
     {
+        if (tile.Is(Tiles.Damaged))
+        {
+            return false;
+        }
+        
         throw new NotImplementedException();
     }
 
@@ -45,6 +59,11 @@ public readonly record struct DamagedTile(
         }
 
         return allRequired ? ConnectionRequirement.Required : allNotRequired ? ConnectionRequirement.NotRequired : ConnectionRequirement.Unknown;
+    }
+
+    public override string ToString()
+    {
+        return ".";
     }
 
     public bool CanConnectVertically()

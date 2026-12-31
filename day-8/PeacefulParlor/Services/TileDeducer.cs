@@ -362,7 +362,7 @@ public static class TileDeducer
         ITile tile,
         TileDirection direction)
     {
-        if (tile.Is(Tiles.Obstruction))
+        if (tile.Is(Tiles.Obstacle))
         {
             return ConnectionRequirement.NotRequired;
         }

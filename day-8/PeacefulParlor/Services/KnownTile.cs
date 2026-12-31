@@ -9,6 +9,10 @@ public readonly record struct KnownTile(
     public char Symbol { get; } = Value;
     
     public static implicit operator KnownTile(char tile) => new (tile);
+
+    public bool IsDamaged => Is(Tiles.Damaged);
+
+    public bool IsObstacle => Is(Tiles.Obstacle);
     
     public bool Is(ITile tile)
     {
@@ -38,17 +42,22 @@ public readonly record struct KnownTile(
             : ConnectionRequirement.NotRequired;
     }
 
+    public override string ToString()
+    {
+        return Symbol.ToString();
+    }
+
     public bool CanConnectVertically()
     {
         return IsNot(Tiles.Damaged)
-            && IsNot(Tiles.Obstruction)
+            && IsNot(Tiles.Obstacle)
             && IsNot(Tiles.Horizontal);
     }
     
     public bool CanConnectHorizontally()
     {
         return IsNot(Tiles.Damaged)
-            && IsNot(Tiles.Obstruction)
+            && IsNot(Tiles.Obstacle)
             && IsNot(Tiles.Vertical);
     }
 }
