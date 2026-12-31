@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using Octelys.AdventOfCode.PeacefulParlor.Entities;
 using Octelys.AdventOfCode.PeacefulParlor.IO;
 using Octelys.AdventOfCode.PeacefulParlor.Services;
 
@@ -12,13 +13,13 @@ if (inputStream is null)
     return;
 }
 
-var circuit = await CircuitReader.ReadAsync(inputStream);
+Circuit circuit = await CircuitReader.ReadAsync(inputStream);
 
 CircuitRepairer.Repair(circuit);
 
-CircuitRepairer.CloseLoop(circuit);
+Circuit repairedCircuit = CircuitRepairer.CloseLoop(circuit);
 
-long duration = Printer.Print(circuit);
+long duration = Printer.Print(repairedCircuit);
 
 Console.WriteLine($"The total duration is {duration} milliseconds.");
 

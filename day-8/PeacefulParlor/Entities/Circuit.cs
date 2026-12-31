@@ -77,23 +77,14 @@ public sealed class Circuit
             
             if (previousDirection is not null)
             {
-                switch(previousDirection)
+                ignoredDirection = previousDirection switch
                 {
-                    case TileDirection.Above:
-                        ignoredDirection = TileDirection.Below;
-                        break;
-                    case TileDirection.Below:
-                        ignoredDirection = TileDirection.Above;
-                        break;
-                    case TileDirection.Left:
-                        ignoredDirection = TileDirection.Right;
-                        break;
-                    case TileDirection.Right:
-                        ignoredDirection = TileDirection.Left;
-                        break;
-                    default:
-                        throw new ArgumentOutOfRangeException();
-                }
+                    TileDirection.Above => TileDirection.Below,
+                    TileDirection.Below => TileDirection.Above,
+                    TileDirection.Left => TileDirection.Right,
+                    TileDirection.Right => TileDirection.Left,
+                    _ => throw new ArgumentOutOfRangeException()
+                };
             }
             
             var nextDirection = ignoredDirection is not null ? requiredConnections.FirstOrDefault(r => r != ignoredDirection) : requiredConnections[0];

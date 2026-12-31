@@ -198,8 +198,7 @@ public static class CircuitRepairer
         {
             ITile currentTile = currentTileStatus.Candidates[candidateIndex];
 
-            Console.WriteLine();
-            Console.WriteLine($"[{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Testing tile {currentTile} at location.");
+            Console.Write($"[{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Testing tile {currentTile} at location           \r");
             
             var tileConnects = TileDeducer.TestTile(
                 circuit,
@@ -209,31 +208,31 @@ public static class CircuitRepairer
 
             if (!tileConnects)
             {
-                Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} does not fit at location.");
+                //Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} does not fit at location.");
                 
                 //  The current tile doesn't fit. Get the next one.
                 continue;
             }
             
-            Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} fits at location.");
+            //Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} fits at location.");
 
             
             //  The current tile fits. Place it in the circuit.
             circuit[currentTileStatus.Location.Row, currentTileStatus.Location.Column] = currentTile;
 
-            Console.WriteLine(circuit);
+            //Console.WriteLine(circuit);
             
             if (!circuit.IsClosedLoopValid())
             {
-                Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} creates in the closed loop.");
+                //Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} creates in the closed loop.");
 
-                Console.WriteLine(circuit);
+                //Console.WriteLine(circuit);
                 
                 //  The current tile doesn't fit. Get the next one.
                 continue;
             }
             
-            Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} does not create a closed loop.");
+            //Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} does not create a closed loop.");
 
             isRepaired = RepairDamageTile(
                 circuit,
