@@ -33,8 +33,6 @@ public sealed class DamagedTileState(
     public Location Location { get; } = location;
 
     public List<ITile> Candidates { get; } = candidates;
-
-    public ushort CandidateIndex { get; set; } = 0;
 }
 
 public static class CircuitRepairer
@@ -87,10 +85,8 @@ public static class CircuitRepairer
         Circuit circuit = InitializeCandidateTiles(initialCircuit);
 
         FindBestCandidates(circuit);
-
-        var damagedTilesStatus = BuildDamagedTilesStatus(circuit);
-
-        return FindLoop(circuit, damagedTilesStatus);
+        
+        return RepairDamagedTiles(circuit);
     }
 
     private static List<DamagedTileState> BuildDamagedTilesStatus(Circuit circuit)
@@ -171,18 +167,20 @@ public static class CircuitRepairer
         } while (progressMade);
     }
 
-    private static Circuit FindLoop(Circuit circuit, IReadOnlyList<DamagedTileState> damagedTilesStatus)
+    private static Circuit RepairDamagedTiles(Circuit circuit)
     {
+        var damagedTilesStatus = BuildDamagedTilesStatus(circuit);
+        
         Circuit clonedCircuit = circuit.Clone();
 
-        FindFittedTile(clonedCircuit, 0, damagedTilesStatus);
+        RepairDamageTile(clonedCircuit, 0, damagedTilesStatus);
         
         Console.WriteLine(clonedCircuit.ToString());
         
         return clonedCircuit;
     }
 
-    private static bool FindFittedTile(
+    private static bool RepairDamageTile(
         Circuit circuit,
         int currentDamagedTileStatusIndex,
         IReadOnlyList<DamagedTileState> damagedTilesStatus)
@@ -236,7 +234,7 @@ public static class CircuitRepairer
             
             Console.WriteLine($"  [{currentTileStatus.Location}] [{candidateIndex+1}/{currentTileStatus.Candidates.Count}] Tile {currentTile} does not create a closed loop.");
 
-            fit = FindFittedTile(
+            fit = RepairDamageTile(
                 circuit,
                 currentDamagedTileStatusIndex + 1,
                 damagedTilesStatus);
