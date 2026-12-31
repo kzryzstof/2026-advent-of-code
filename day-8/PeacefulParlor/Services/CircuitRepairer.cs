@@ -46,26 +46,22 @@ public static class CircuitRepairer
             
         } while (tilesRepaired);
     }
-
-    
     
     public static void CloseLoop(Circuit initialCircuit)
     {
         Circuit circuit = InitializeCandidateTiles(initialCircuit);
 
-        bool loopClosed;
-        
+        FindBestCandidates(circuit);
+    }
+
+    private static void FindBestCandidates(Circuit circuit)
+    {
+        bool progressMade;
+
         do
         {
-            loopClosed = false;
+            progressMade = false;
 
-            var bestCandidates = circuit
-                .Tiles
-                .SelectMany(rowTiles => rowTiles)
-                .OfType<DamagedTile>()
-                .GroupBy(damageTile => string.Concat(damageTile.Values.Count))
-                .ToList();
-            
             for (uint row = 0; row < circuit.Height; row++)
             {
                 for (uint column = 0; column < circuit.Width; column++)
@@ -94,16 +90,19 @@ public static class CircuitRepairer
                         if (latestCandidateValues.Count == 1)
                         {
                             circuit[row, column] = latestCandidateValues[0];
+                            progressMade = true;
                         }
                         else
                         {
+                            var previousDamagedTile = (DamagedTile)circuit[row, column];
                             circuit[row, column] = new DamagedTile(latestCandidateValues);
+                            progressMade = previousDamagedTile.Values.Count != latestCandidateValues.Count;
                         }
                     }
                 }
             }
             
-        } while (circuit.Tiles.All(t => t is KnownTile));
+        } while (progressMade);
     }
 
     private static Circuit InitializeCandidateTiles(Circuit circuit)
