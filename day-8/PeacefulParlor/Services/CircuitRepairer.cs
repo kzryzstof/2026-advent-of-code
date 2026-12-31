@@ -49,9 +49,9 @@ public static class CircuitRepairer
 
     
     
-    public static void CloseLoop(Circuit circuit)
+    public static void CloseLoop(Circuit initialCircuit)
     {
-        var candidateCircuit = InitializeCandidateTiles(circuit);
+        Circuit circuit = InitializeCandidateTiles(initialCircuit);
 
         bool loopClosed;
         
@@ -59,28 +59,29 @@ public static class CircuitRepairer
         {
             loopClosed = false;
 
-            // var bestCandidates = candidateCircuit
-            //     .SelectMany(rowTiles => rowTiles)
-            //     .OfType<CandidateTile>()
-            //     .GroupBy(candidateTile => string.Concat(candidateTile.Values.Order()))
-            //     .ToList();
+            var bestCandidates = circuit
+                .Tiles
+                .SelectMany(rowTiles => rowTiles)
+                .OfType<DamagedTile>()
+                .GroupBy(damageTile => string.Concat(damageTile.Values.Count))
+                .ToList();
             
             for (uint row = 0; row < circuit.Height; row++)
             {
                 for (uint column = 0; column < circuit.Width; column++)
                 {
-                    if (candidateCircuit[row,column] is KnownTile)
+                    if (circuit[row,column] is KnownTile)
                     {
                         continue;
                     }
                     
-                    var candidateTile = (CandidateTile)candidateCircuit[row,column];
+                    var damagedTile = (DamagedTile)circuit[row,column];
 
                     List<ITile> latestCandidateValues = [];
                     
-                    foreach (var tile in candidateTile.Values)
+                    foreach (ITile tile in damagedTile.Values)
                     {
-                        bool canConnect = TileDeducer.TestDeduceTile(candidateCircuit, row, column, tile);
+                        bool canConnect = TileDeducer.TestTile(circuit, row, column, tile);
 
                         if (canConnect)
                         {
@@ -92,17 +93,17 @@ public static class CircuitRepairer
                     {
                         if (latestCandidateValues.Count == 1)
                         {
-                            candidateCircuit[row, column] = latestCandidateValues[0];
+                            circuit[row, column] = latestCandidateValues[0];
                         }
                         else
                         {
-                            candidateCircuit[row, column] = new CandidateTile(latestCandidateValues);
+                            circuit[row, column] = new DamagedTile(latestCandidateValues);
                         }
                     }
                 }
             }
             
-        } while (!loopClosed);
+        } while (circuit.Tiles.All(t => t is KnownTile));
     }
 
     private static Circuit InitializeCandidateTiles(Circuit circuit)
@@ -115,13 +116,13 @@ public static class CircuitRepairer
             
             for (uint column = 0; column < circuit.Width; column++)
             {
-                if (circuit[row, column] != Tiles.Damaged)
+                if (circuit[row, column].IsNot(Tiles.Damaged))
                 {
                     rowTiles.Add(circuit[row, column]);
                     continue;
                 }
                 
-                rowTiles.Add(new CandidateTile([
+                rowTiles.Add(new DamagedTile([
                     Tiles.Vertical, Tiles.Horizontal, Tiles.BelowRight, Tiles.BelowLeft, Tiles.AboveRight,
                     Tiles.AboveLeft
                 ]));

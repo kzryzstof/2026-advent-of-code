@@ -4,6 +4,28 @@ namespace Octelys.AdventOfCode.PeacefulParlor.Entities;
 
 public static class TileConnections
 {
+    public static readonly Dictionary<ITile, List<TileDirection>> Required = new()
+    {
+        {
+            Tiles.Vertical, [TileDirection.Above, TileDirection.Below]
+        },
+        {
+            Tiles.Horizontal, [TileDirection.Left, TileDirection.Right]
+        },
+        {
+            Tiles.BelowRight, [TileDirection.Below, TileDirection.Right]
+        },
+        {
+            Tiles.BelowLeft, [ TileDirection.Below, TileDirection.Left]
+        },
+        {
+            Tiles.AboveRight, [ TileDirection.Above, TileDirection.Right ]
+        },
+        {
+            Tiles.AboveLeft, [ TileDirection.Above, TileDirection.Left]
+        }
+    };
+    
     public static readonly Dictionary<ITile, Dictionary<TileDirection, List<ITile>>> Allowed = new()
     {
         {
@@ -16,7 +38,7 @@ public static class TileConnections
         {
             Tiles.Horizontal, new Dictionary<TileDirection, List<ITile>>
             {
-                { TileDirection.Left, [(ITile)(KnownTile)Tiles.Horizontal, Tiles.BelowRight, Tiles.AboveRight] },
+                { TileDirection.Left, [Tiles.Horizontal, Tiles.BelowRight, Tiles.AboveRight] },
                 { TileDirection.Right, [Tiles.Horizontal, Tiles.BelowLeft, Tiles.AboveLeft] }
             }
         },

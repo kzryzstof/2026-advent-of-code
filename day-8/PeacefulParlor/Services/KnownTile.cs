@@ -25,6 +25,19 @@ public readonly record struct KnownTile(
         return tile.Any(Is);
     }
 
+    public ConnectionRequirement GetRequiredConnection(TileDirection direction)
+    {
+        if (!TileConnections.Required.TryGetValue(this, out var tileRequiredConnections))
+        {
+            throw new ArgumentException(
+                "TileConnections.Required does not contain the required connections for the test tile.");
+        }
+
+        return tileRequiredConnections.Contains(direction)
+            ? ConnectionRequirement.Required
+            : ConnectionRequirement.NotRequired;
+    }
+
     public bool CanConnectVertically()
     {
         return IsNot(Tiles.Damaged)

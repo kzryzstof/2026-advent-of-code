@@ -40,7 +40,7 @@ public static class TileDeducer
         return (true, connectingTile);
     }
 
-    public static bool TestDeduceTile(
+    public static bool TestTile(
         Circuit circuit, 
         uint row,
         uint column,
@@ -333,18 +333,41 @@ public static class TileDeducer
         uint column,
         ITile testTile)
     {
-        Dictionary<TileDirection, bool?> candidateTileConnections = [];
-        candidateTileConnections[TileDirection.Above] = row == 0 ? null : CanConnectAboveTile(testTile, circuit[row - 1, column]);
-        candidateTileConnections[TileDirection.Below] = row == circuit.Height - 1 ? null : CanConnectBelowTile(testTile, circuit[row + 1, column]);
-        candidateTileConnections[TileDirection.Left] = column == 0 ? null : CanConnectLeftTile(testTile, circuit[row, column - 1]);
-        candidateTileConnections[TileDirection.Right] = column == circuit.Width - 1 ? null : CanConnectRightTile(testTile, circuit[row, column + 1]);
+        //  All tiles must be able to connect 2 other tiles.
+        //  Finds out if the neighboring tiles require a connection to the current tile.
+        Dictionary<TileDirection, ConnectionRequirement> neighborRequiredConnections = [];
+        neighborRequiredConnections[TileDirection.Above] = row == 0 ? ConnectionRequirement.NotRequired : RequiresConnection(circuit[row - 1, column], TileDirection.Below);
+        neighborRequiredConnections[TileDirection.Below] = row == circuit.Height - 1 ? ConnectionRequirement.NotRequired : RequiresConnection(circuit[row + 1, column], TileDirection.Above);
+        neighborRequiredConnections[TileDirection.Left] = column == 0 ? ConnectionRequirement.NotRequired : RequiresConnection(circuit[row, column - 1], TileDirection.Right);
+        neighborRequiredConnections[TileDirection.Right] = column == circuit.Width - 1 ? ConnectionRequirement.NotRequired : RequiresConnection(circuit[row, column + 1], TileDirection.Left);
+        
+        //  Finds out if the neighboring tiles can connect to the current tile.
+        if (!TileConnections.Required.TryGetValue(testTile, out var testTileRequiredConnections))
+        {
+            throw new ArgumentException("TileConnections.Required does not contain the required connections for the test tile.");
+        }
+        
+        //  Make sure the tile can actually connect the neighboring tiles.
+        bool tileRequirementsFulfilled = testTileRequiredConnections
+            .All(requiredConnection => neighborRequiredConnections[requiredConnection] == ConnectionRequirement.Required || neighborRequiredConnections[requiredConnection] == ConnectionRequirement.Unknown);
 
-        //  Finds out if we can connect 2 undamaged tiles.
-        var includingDamagedTiles = candidateTileConnections
-            .Where(connectedTile => connectedTile.Value == true)
-            .ToList();
-
-        return includingDamagedTiles.Count != 0;
+        //  We must also honor the neighboring tiles' requirements.
+        bool neighborRequirementsFulfilled = neighborRequiredConnections
+            .All(neighborRequirement => neighborRequirement.Value != ConnectionRequirement.Required || testTileRequiredConnections.Contains(neighborRequirement.Key));
+        
+        return tileRequirementsFulfilled && neighborRequirementsFulfilled;
+    }
+    
+    private static ConnectionRequirement RequiresConnection(
+        ITile tile,
+        TileDirection direction)
+    {
+        if (tile.Is(Tiles.Obstruction))
+        {
+            return ConnectionRequirement.NotRequired;
+        }
+        
+        return tile.GetRequiredConnection(direction);
     }
     
     private static bool CanConnectAboveTile(
@@ -380,8 +403,13 @@ public static class TileDeducer
         TileDirection direction,
         ITile tile)
     {
+        if (tile is DamagedTile)
+        {
+            return true;
+        }
+
         return TileConnections.Allowed.TryGetValue(testTile, out var sides)
-            && sides.TryGetValue(direction, out var allowedTiles)
-            && allowedTiles.Contains(tile);
+               && sides.TryGetValue(direction, out var allowedTiles)
+               && allowedTiles.Contains(tile);
     }
 }
