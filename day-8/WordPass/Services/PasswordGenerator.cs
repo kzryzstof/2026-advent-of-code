@@ -75,7 +75,7 @@ abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc
             
             long firstIndexStep = FindStepForCharacterIndex(firstIndexAtStep);
             
-            long seedLengthAtStep = FindSeedLengthAtStep(0);
+            long seedLengthAtStep = FindSeedLengthAtStep(parameters,firstIndexStep);
             
             password.Append(parameters.Seed[(int)originalIndex - 1]);
         }
