@@ -49,16 +49,35 @@ public static class PasswordGenerator
 
         for (long characterIndex = 0; characterIndex < parameters.PasswordLength; characterIndex++)
         {
-            long stepOrIndex = parameters.PasswordStart + characterIndex;
+/*
+Step 4:
+abcdeacbedc
+   ^^^^    vvvv
+abcdeacbedccaed
 
-            do
-            {
-                //  Based on the character index, we need to find in which step it was added.
-                stepOrIndex = FindStepForCharacterIndex(stepOrIndex);
+Step 10:
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccde
+         ^^^^^^^^^^                               vvvvvvvvvv
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccd
 
-            } while (stepOrIndex > parameters.Seed.Length);
+Step 11:
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccd
+          ^^^^^^^^^^^                                       vvvvvvvvvvv
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc
+*/
+            long originalIndex = parameters.PasswordStart + characterIndex;
+
+            //  Based on the character index, we need to find in which step it was added.
+            long step = FindStepForCharacterIndex(originalIndex);
             
-            password.Append(parameters.Seed[(int)stepOrIndex - 1]);
+            //  Now I need the index of the character in the seed that was added at this step.
+            long firstIndexAtStep = step;
+            
+            long firstIndexStep = FindStepForCharacterIndex(firstIndexAtStep);
+            
+            long seedLengthAtStep = FindSeedLengthAtStep(0);
+            
+            password.Append(parameters.Seed[(int)originalIndex - 1]);
         }
 
         return password.ToString();
@@ -68,6 +87,14 @@ public static class PasswordGenerator
     {
         //  The size of the seed (Tn) based on the Step.
         //  Tₙ = n × (n + 1) / 2
-        return (-1 + (long)Math.Ceiling(Math.Sqrt(1 + 8 * characterIndex))) / 2;
+        var r = (-1 + Math.Sqrt(1d + 8d * (double)characterIndex)) / 2d;
+        return (long)Math.Round(r, 0, MidpointRounding.AwayFromZero);
+    }
+    
+    private static long FindSeedLengthAtStep(Parameters parameters, long step)
+    {
+        //  The size of the seed (Tn) based on the Step.
+        //  Tₙ = n × (n + 1) / 2
+        return parameters.Seed.Length + step * (step + 1) / 2;
     }
 }
