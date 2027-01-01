@@ -44,7 +44,7 @@ public static class PasswordGenerator
     public static string Generate2(Parameters parameters)
     {
         StringBuilder password = new StringBuilder(
-           parameters.Seed,
+           string.Empty,
            (int)parameters.PasswordLength);
 
         for (long characterIndex = 0; characterIndex < parameters.PasswordLength; characterIndex++)
@@ -57,6 +57,8 @@ public static class PasswordGenerator
                 stepOrIndex = FindStepForCharacterIndex(stepOrIndex);
 
             } while (stepOrIndex > parameters.Seed.Length);
+            
+            password.Append(parameters.Seed[(int)stepOrIndex - 1]);
         }
 
         return password.ToString();
@@ -64,6 +66,7 @@ public static class PasswordGenerator
     
     private static long FindStepForCharacterIndex(long characterIndex)
     {
+        //  The size of the seed (Tn) based on the Step.
         //  Tₙ = n × (n + 1) / 2
         return (-1 + (long)Math.Ceiling(Math.Sqrt(1 + 8 * characterIndex))) / 2;
     }
