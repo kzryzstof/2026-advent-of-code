@@ -13,7 +13,7 @@ public class PasswordGeneratorTests
         var parameters = new Parameters("abcde", 60, 8);
 
         // Act
-        var password = PasswordGenerator.Generate(parameters);
+        var password = PasswordGenerator.Generate2(parameters);
 
         // Assert
         password.Should().Be("dceacbed");
